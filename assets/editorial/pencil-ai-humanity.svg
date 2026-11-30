@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-labelledby="title desc">
+<title id="title">Взаємодія людини й роботизованої системи</title><desc id="desc">Реалістичний рисунок руки людини та роботизованої руки, що наближаються одна до одної на тлі мережі цифрових зв’язків.</desc><defs>
+<linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#faf7ef"/><stop offset="1" stop-color="#e9e0d1"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#cbd8d9"/><stop offset="1" stop-color="#eef0e8"/></linearGradient>
+<pattern id="grain" width="35" height="35" patternUnits="userSpaceOnUse"><path d="M2 7l6-1m9 17l5-1m7-14l4 1M7 31l5-1" stroke="#81735f" stroke-width=".7" opacity=".2"/><circle cx="24" cy="5" r=".7" fill="#756a59" opacity=".2"/></pattern>
+<pattern id="cross" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M-2 10L10-2M3 13L13 3" stroke="#6e6256" stroke-width=".8" opacity=".23"/></pattern>
+<pattern id="bluecross" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M-2 10L10-2M3 13L13 3" stroke="#607e89" stroke-width=".8" opacity=".23"/></pattern>
+</defs>
+<rect width="960" height="560" fill="#263b49"/>
+
+
+<rect width="960" height="560" fill="#263b49"/>
+<rect width="960" height="560" fill="url(#cross)" opacity=".32"/>
+<g stroke="#87adb6" stroke-width="1.2" fill="none" opacity=".58">
+<path d="M40 105L170 70 250 142 370 92 480 158 610 90 730 150 900 76M60 405L210 330 320 410 455 340 560 425 690 330 820 420 940 350"/>
+<path d="M170 70L210 330M250 142L320 410M370 92L455 340M480 158L560 425M610 90L690 330M730 150L820 420"/>
+</g>
+<g fill="#c9a86e"><circle cx="170" cy="70" r="5"/><circle cx="250" cy="142" r="4"/><circle cx="370" cy="92" r="5"/><circle cx="480" cy="158" r="4"/><circle cx="610" cy="90" r="5"/><circle cx="730" cy="150" r="4"/><circle cx="210" cy="330" r="4"/><circle cx="320" cy="410" r="4"/><circle cx="455" cy="340" r="5"/><circle cx="560" cy="425" r="4"/><circle cx="690" cy="330" r="4"/><circle cx="820" cy="420" r="4"/></g>
+<path d="M-15 420Q70 350 160 323Q237 296 300 318Q352 340 370 382L406 456Q419 490 388 516Q366 535 338 508L286 456L236 448Q170 460 120 489L64 540H-15Z" fill="#bd967a" stroke="#e5c9b2" stroke-width="2"/>
+<path d="M288 455Q310 428 331 393Q344 372 363 365Q387 357 405 379Q419 397 406 419L376 462" fill="#c79d80" stroke="#e7cdb7" stroke-width="1.6"/>
+<path d="M318 432Q334 405 353 386Q375 368 394 385M250 442l28 31m-95-18l29 35m151-91l-17 29" stroke="#715c50" stroke-width="1.1" fill="none"/>
+<path d="M973 115Q873 82 818 114L770 147Q746 164 731 191L700 252Q687 280 708 295Q729 308 746 281L773 239L785 289Q793 314 817 308Q836 302 826 274L816 235L842 278Q857 296 877 284Q891 273 878 249L856 209L894 230Q919 241 934 218Q949 198 922 184L883 154L960 150Z" fill="#8fa2a4" stroke="#d4dfdc" stroke-width="2"/>
+<path d="M770 147L800 164M785 289l15-29m28 44l-8-28m58-22l-18-18" stroke="#50626a" stroke-width="1.4" fill="none"/>
+<path d="M407 440L700 270" stroke="#8cb9c3" stroke-width="1.4" stroke-dasharray="3 8"/>
+<circle cx="575" cy="342" r="120" fill="none" stroke="#c8a36d" stroke-width="1.3" opacity=".45"/><circle cx="575" cy="342" r="154" fill="none" stroke="#87b0b8" stroke-width=".8" stroke-dasharray="4 8" opacity=".65"/>
+
+<rect width="960" height="560" fill="url(#grain)" opacity=".18"/>
+<path d="M16 16Q480 5 944 17M17 543Q480 554 943 542" fill="none" stroke="#d2d0bf" stroke-width=".9" opacity=".28"/>
+</svg>

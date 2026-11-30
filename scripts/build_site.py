@@ -268,19 +268,19 @@ fetch('/content/articles.json?ts='+Date.now(),{{cache:'no-store'}}).then(respons
 
 EDITORIAL_GALLERIES: dict[str, list[tuple[str, str]]] = {
     "editorial-city-future-20261126": [
-        ("/assets/editorial/city-transit.svg", "Трамвай серед історичної забудови та зелених вулиць"),
-        ("/assets/editorial/city-cycling.svg", "Безпечний веломаршрут у міському парку"),
-        ("/assets/editorial/city-neighborhood.svg", "Зелений квартал із затишним громадським подвір’ям"),
+        ("/assets/editorial/pencil-city-transit.svg", "Транспорт і сучасне місто"),
+        ("/assets/editorial/pencil-city-cycling.svg", "Велосипедна мобільність у зеленому місті"),
+        ("/assets/editorial/pencil-city-neighborhood.svg", "Зелений житловий квартал"),
     ],
     "editorial-ukraine-rebuild-20261126": [
-        ("/assets/editorial/rebuild-construction.svg", "Команда фахівців відновлює пошкоджену міську забудову"),
-        ("/assets/editorial/rebuild-accessibility.svg", "Безбар’єрний вхід до громадської будівлі"),
-        ("/assets/editorial/rebuild-energy.svg", "Енергоефективна будівля із сонячними панелями"),
+        ("/assets/editorial/pencil-rebuild-construction.svg", "Відбудова міської забудови"),
+        ("/assets/editorial/pencil-rebuild-accessibility.svg", "Безбар’єрний громадський простір"),
+        ("/assets/editorial/pencil-rebuild-energy.svg", "Енергоефективна міська будівля"),
     ],
     "editorial-ai-superintelligence-20261126": [
-        ("/assets/editorial/ai-humanity.svg", "Людина досліджує можливості штучного інтелекту"),
-        ("/assets/editorial/ai-network.svg", "Нейронна мережа як образ складного штучного інтелекту"),
-        ("/assets/editorial/ai-human-centered.svg", "Дослідниця аналізує роботу інтелектуальної системи"),
+        ("/assets/editorial/pencil-ai-humanity.svg", "Взаємодія людини й роботизованої системи"),
+        ("/assets/editorial/pencil-ai-network.svg", "Нейронна мережа штучного інтелекту"),
+        ("/assets/editorial/pencil-ai-human-centered.svg", "Людина осмислює можливості ШІ"),
     ],
 }
 

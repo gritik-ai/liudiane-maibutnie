@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-labelledby="title desc">
+<title id="title">Відбудова міської забудови</title><desc id="desc">Архітектори та будівельники відновлюють міську будівлю: фасад, риштування, баштовий кран і будівельний майданчик.</desc><defs>
+<linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#faf7ef"/><stop offset="1" stop-color="#e9e0d1"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#cbd8d9"/><stop offset="1" stop-color="#eef0e8"/></linearGradient>
+<pattern id="grain" width="35" height="35" patternUnits="userSpaceOnUse"><path d="M2 7l6-1m9 17l5-1m7-14l4 1M7 31l5-1" stroke="#81735f" stroke-width=".7" opacity=".2"/><circle cx="24" cy="5" r=".7" fill="#756a59" opacity=".2"/></pattern>
+<pattern id="cross" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M-2 10L10-2M3 13L13 3" stroke="#6e6256" stroke-width=".8" opacity=".23"/></pattern>
+<pattern id="bluecross" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M-2 10L10-2M3 13L13 3" stroke="#607e89" stroke-width=".8" opacity=".23"/></pattern>
+</defs>
+<rect width="960" height="560" fill="url(#paper)"/>
+<rect width="960" height="560" fill="url(#grain)"/>
+
+<rect width="960" height="560" fill="url(#sky)"/>
+<path d="M0 370H960V560H0Z" fill="#c6b89f"/>
+<path d="M0 420L960 409" stroke="#9a8a72" stroke-width="1.5"/>
+<path d="M160 140L260 94L710 110V404H160Z" fill="#d9cebc" stroke="#5d625d" stroke-width="1.8"/>
+<path d="M160 140L260 94L710 110" stroke="#837663" stroke-width="2" fill="none"/>
+<path d="M160 184L710 178M160 252L710 246M160 322L710 315M160 388L710 380" stroke="#a09480" stroke-width="1.3"/>
+<path d="M205 122V404M273 105V404M341 107V404M410 109V404M479 110V404M548 111V404M616 112V404M682 113V404" stroke="#8a765f" stroke-width="1"/>
+<path d="M178 176l42 22-17 38-40-23m180-83l42 23-19 36-39-24m172-42l38 20-15 34-39-16" stroke="#9d8064" stroke-width="8" opacity=".5" fill="none"/>
+<g stroke="#806d56" stroke-width="2" fill="none">
+<path d="M135 116V425M225 116V425M315 116V425M405 116V425M495 116V425M585 116V425M675 116V425M115 145H730M115 215H730M115 285H730M115 355H730"/>
+<path d="M115 145L225 215L315 145L405 215L495 145L585 215L675 145M115 215L225 285L315 215L405 285L495 215L585 285L675 215M115 285L225 355L315 285L405 355L495 285L585 355L675 285"/>
+</g>
+<g stroke="#655a4a" stroke-width="3.8" fill="none"><path d="M794 408V62M794 62H928M794 62L718 111M794 62L823 90"/><path d="M718 111H928"/></g>
+<path d="M904 62v48m-17-48v48" stroke="#93724f" stroke-width="2"/>
+<g transform="translate(49 70)"><path d="M0 0H60V38H0Z" fill="#2f72a0"/><path d="M0 19H60V38H0Z" fill="#d7ba64" stroke="#776a55" stroke-width="1"/></g>
+<g transform="translate(748 443) scale(0.66)">
+ <path d="M-8-53Q-17-47-14-33Q-9-20 2-22Q15-25 14-41Q12-58-8-53Z" fill="#b88e72" stroke="#5b5148" stroke-width="1.2"/>
+ <path d="M-15-46Q-7-67 12-55L17-39L7-43L0-53L-10-38" fill="#554e47"/>
+ <path d="M-17-21Q0-31 17-20L21 24H-21Z" fill="#d0a75c" stroke="#595c55" stroke-width="1.4"/>
+ <path d="M-12 23L-17 69M12 23L18 69M-15-15L-29 13M15-15L29 12" fill="none" stroke="#535650" stroke-width="4" stroke-linecap="round"/>
+ <path d="M-23 69h14m18 0h14" stroke="#514f49" stroke-width="2"/>
+ </g><g transform="translate(830 444) scale(0.62)">
+ <path d="M-8-53Q-17-47-14-33Q-9-20 2-22Q15-25 14-41Q12-58-8-53Z" fill="#b88e72" stroke="#5b5148" stroke-width="1.2"/>
+ <path d="M-15-46Q-7-67 12-55L17-39L7-43L0-53L-10-38" fill="#554e47"/>
+ <path d="M-17-21Q0-31 17-20L21 24H-21Z" fill="#888c79" stroke="#595c55" stroke-width="1.4"/>
+ <path d="M-12 23L-17 69M12 23L18 69M-15-15L-29 13M15-15L29 12" fill="none" stroke="#535650" stroke-width="4" stroke-linecap="round"/>
+ <path d="M-23 69h14m18 0h14" stroke="#514f49" stroke-width="2"/>
+ </g>
+<path d="M53 500l136-16 34 15m526-7l120-22 34 16" stroke="#95836a" stroke-width="1.8" fill="none"/>
+
+<rect width="960" height="560" fill="url(#grain)" opacity=".32"/>
+<path d="M16 16Q480 5 944 17M17 543Q480 554 943 542" fill="none" stroke="#8a7d68" stroke-width=".9" opacity=".28"/>
+</svg>

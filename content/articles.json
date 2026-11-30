@@ -1,5 +1,35 @@
 [
   {
+    "id": "rss-2026-11-30-01b3c7045413",
+    "date": "2026-11-30",
+    "autoPublished": true,
+    "sourceType": "rss",
+    "feedName": "ECDC — Публікації та звіти",
+    "feedId": "ecdc-publications",
+    "sourceDomain": "ecdc.europa.eu",
+    "filterVersion": "2.7",
+    "editorialStatus": "approved",
+    "editorialDecisionSource": "automatic",
+    "editorialLabel": "Перспективний розвиток",
+    "feedKind": "institutional",
+    "sourceDescription": "Shamonda virus (SHAV), an orthobunyavirus of the Simbu serogroup, was detected for the first time in Europe in 2026. A qualitative risk assessment was performed based on data available in literature and collected through a questionnaire.",
+    "selectionReason": "напрям: Медицина; ознаки користі: detect",
+    "evidenceLevel": "дослідження або оцінювання потенційного застосування",
+    "category": "Медицина",
+    "title": "Joint animal and public health risk assessment of Shamonda virus in the European Union",
+    "summary": "Shamonda virus (SHAV), an orthobunyavirus of the Simbu serogroup, was detected for the first time in Europe in 2026. A qualitative risk assessment was performed based on data available in literature and collected through a questionnaire.",
+    "body": "Матеріал автоматично відібрано зі стрічки European Centre for Disease Prevention and Control (ECDC). Заголовок, дата та опис отримані з RSS-каналу видавця.\n\nКороткий опис від першоджерела:\nShamonda virus (SHAV), an orthobunyavirus of the Simbu serogroup, was detected for the first time in Europe in 2026. A qualitative risk assessment was performed based on data available in literature and collected through a questionnaire.\n\nРедакційна класифікація: напрям: Медицина; ознаки користі: detect. Рівень свідчень: дослідження або оцінювання потенційного застосування. Це автоматичний тематичний відбір за правилами, а не підтвердження ефективності чи незалежна експертна оцінка. Прочитайте оригінальну публікацію перед висновками.\n\nРедакційне застереження: система перевіряє RSS-метадані, дату, домен посилання та тематичні сигнали. Вона не підтверджує методологію дослідження й не замінює людську редакційну перевірку.",
+    "sourceDate": "2026-11-30",
+    "sources": [
+      {
+        "title": "Joint animal and public health risk assessment of Shamonda virus in the European Union",
+        "publisher": "European Centre for Disease Prevention and Control (ECDC)",
+        "url": "https://www.ecdc.europa.eu/en/publications-data/joint-animal-and-public-health-risk-assessment-shamonda-virus-european-union",
+        "publishedDate": "2026-11-30"
+      }
+    ]
+  },
+  {
     "id": "editorial-ukraine-rebuild-20261126",
     "date": "2026-11-26",
     "autoPublished": false,

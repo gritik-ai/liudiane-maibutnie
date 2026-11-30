@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-labelledby="title desc">
+<title id="title">Нейронна мережа штучного інтелекту</title><desc id="desc">Графічне зображення людського мозку, сформованого мережею взаємопов’язаних вузлів, зв’язків і світлових імпульсів.</desc><defs>
+<linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#faf7ef"/><stop offset="1" stop-color="#e9e0d1"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#cbd8d9"/><stop offset="1" stop-color="#eef0e8"/></linearGradient>
+<pattern id="grain" width="35" height="35" patternUnits="userSpaceOnUse"><path d="M2 7l6-1m9 17l5-1m7-14l4 1M7 31l5-1" stroke="#81735f" stroke-width=".7" opacity=".2"/><circle cx="24" cy="5" r=".7" fill="#756a59" opacity=".2"/></pattern>
+<pattern id="cross" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M-2 10L10-2M3 13L13 3" stroke="#6e6256" stroke-width=".8" opacity=".23"/></pattern>
+<pattern id="bluecross" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M-2 10L10-2M3 13L13 3" stroke="#607e89" stroke-width=".8" opacity=".23"/></pattern>
+</defs>
+<rect width="960" height="560" fill="#263b49"/>
+
+
+<rect width="960" height="560" fill="#263b49"/><rect width="960" height="560" fill="url(#cross)" opacity=".28"/>
+<path d="M492 100Q425 45 345 105Q267 158 292 240Q240 283 283 353Q298 413 384 417Q430 460 488 415Q540 458 601 418Q690 425 702 346Q754 289 704 225Q720 150 641 108Q563 64 492 100Z" fill="#486879" opacity=".55" stroke="#b5c4bd" stroke-width="2"/>
+<path d="M492 102Q469 170 490 245Q507 327 489 416" stroke="#d1b47b" stroke-width="2" fill="none"/>
+<g stroke="#8db7c0" stroke-width="1.5" fill="none">
+<path d="M340 170L410 125 468 180 530 122 602 163 663 214 628 292 676 348 605 395 538 343 489 416 421 369 352 397 307 321 340 170"/>
+<path d="M410 125L421 369M468 180L352 397M530 122L538 343M602 163L489 416M340 170L628 292M307 321L663 214M352 397L605 395M421 369L602 163M410 125L676 348M468 180L605 395"/>
+</g>
+<g fill="#dfc17f" stroke="#e5e8d9" stroke-width="1.2"><circle cx="340" cy="170" r="8"/><circle cx="410" cy="125" r="7"/><circle cx="468" cy="180" r="9"/><circle cx="530" cy="122" r="8"/><circle cx="602" cy="163" r="9"/><circle cx="663" cy="214" r="7"/><circle cx="628" cy="292" r="9"/><circle cx="676" cy="348" r="7"/><circle cx="605" cy="395" r="9"/><circle cx="538" cy="343" r="8"/><circle cx="489" cy="416" r="9"/><circle cx="421" cy="369" r="7"/><circle cx="352" cy="397" r="8"/><circle cx="307" cy="321" r="7"/></g>
+<path d="M160 280Q250 180 330 195M650 120Q750 95 830 165M175 410Q260 455 335 423M640 440Q760 465 850 390" stroke="#d1a96f" stroke-width="1.4" fill="none" opacity=".55"/>
+<circle cx="490" cy="260" r="170" fill="none" stroke="#b6c3b7" stroke-width="1" stroke-dasharray="4 10" opacity=".4"/>
+
+<rect width="960" height="560" fill="url(#grain)" opacity=".18"/>
+<path d="M16 16Q480 5 944 17M17 543Q480 554 943 542" fill="none" stroke="#d2d0bf" stroke-width=".9" opacity=".28"/>
+</svg>

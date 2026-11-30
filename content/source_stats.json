@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "filterVersion": "2.7",
-  "generatedAt": "2026-11-30T15:13:24.303420+00:00",
+  "generatedAt": "2026-11-30T15:18:03.150257+00:00",
   "totals": {
     "successfulFeeds": 22,
     "totalFeeds": 27,
     "itemsFetched": 1191,
-    "acceptedCandidates": 1,
-    "added": 1,
+    "acceptedCandidates": 0,
+    "added": 0,
     "rejected": 277,
-    "duplicates": 57,
+    "duplicates": 58,
     "tooOld": 559,
     "shortDescriptions": 38,
     "deferredByDiversityCap": 0
@@ -396,8 +396,8 @@
       "shortDescriptions": 0,
       "deferredByDiversityCap": 0,
       "rejectionReasons": {
-        "недостатньо чіткий зв'язок із напрямом «Медицина»": 2,
-        "визначено напрям «Медицина», але немає достатніх ознак застосування, оцінювання або суспільної користі": 3,
+        "визначено напрям «Медицина», але немає достатніх ознак застосування, оцінювання або суспільної користі": 4,
+        "недостатньо чіткий зв'язок із напрямом «Медицина»": 1,
         "не виявлено достатньо чіткого напряму користі для людей": 1
       },
       "error": ""
@@ -410,10 +410,10 @@
       "url": "https://www.ecdc.europa.eu/en/taxonomy/term/1244/feed",
       "status": "ok",
       "itemsFetched": 10,
-      "acceptedCandidates": 1,
-      "added": 1,
+      "acceptedCandidates": 0,
+      "added": 0,
       "rejected": 8,
-      "duplicates": 1,
+      "duplicates": 2,
       "tooOld": 0,
       "shortDescriptions": 0,
       "deferredByDiversityCap": 0,

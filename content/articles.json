@@ -1,5 +1,95 @@
 [
   {
+    "id": "rss-2026-12-01-0dc3584db4f1",
+    "date": "2026-12-01",
+    "autoPublished": true,
+    "sourceType": "rss",
+    "feedName": "arXiv — Штучний інтелект",
+    "feedId": "arxiv-ai",
+    "sourceDomain": "arxiv.org",
+    "filterVersion": "2.7",
+    "editorialStatus": "approved",
+    "editorialDecisionSource": "automatic",
+    "editorialLabel": "Перспективний розвиток",
+    "feedKind": "ai_topic",
+    "sourceDescription": "arXiv:2611.35187v1 Announce Type: new Abstract: Can large language models (LLMs) replace human judges? By replicating a prior 2 x 2 factorial experiment conducted on 31 U.S. federal judges, we evaluate the judicial ability of OpenAI's GPT-4o. The experiment involves a simulated appeal in an international war crimes case, with two altered variables: the degree to which the defendant is sympathetically portrayed and the consistency of the lower court's decision with precedent. We find that GPT-4o is a competent judge who applies precedent correctly. GPT-4o disregards the illegally irrelevant factor of sympathy, similar to students who were subjects in the same experiment but the opposite of the professional judges, who were influenced by sympathy.",
+    "selectionReason": "напрям: Освіта; ознаки користі: evaluate",
+    "evidenceLevel": "перспективне дослідження; практичний ефект ще потрібно перевірити",
+    "category": "Освіта",
+    "title": "Judge AI: A Case-Study of Large Language Models as Judges",
+    "summary": "arXiv:2611.35187v1 Announce Type: new Abstract: Can large language models (LLMs) replace human judges? By replicating a prior 2 x 2 factorial experiment conducted on 31 U.S. federal judges, we evaluate the judicial ability of OpenAI's GPT-4o. The experiment involves a simulated appeal in an international war crimes case, with two altered variables: the…",
+    "body": "Матеріал автоматично відібрано зі стрічки arXiv. Заголовок, дата та опис отримані з RSS-каналу видавця.\n\nКороткий опис від першоджерела:\narXiv:2611.35187v1 Announce Type: new Abstract: Can large language models (LLMs) replace human judges? By replicating a prior 2 x 2 factorial experiment conducted on 31 U.S. federal judges, we evaluate the judicial ability of OpenAI's GPT-4o. The experiment involves a simulated appeal in an international war crimes case, with two altered variables: the degree to which the defendant is sympathetically portrayed and the consistency of the lower court's decision with precedent. We find that GPT-4o is a competent judge who applies precedent correctly. GPT-4o disregards the illegally irrelevant factor of sympathy, similar to students who were subjects in the same experiment but the opposite of the professional judges, who were influenced by sympathy.\n\nРедакційна класифікація: напрям: Освіта; ознаки користі: evaluate. Рівень свідчень: перспективне дослідження; практичний ефект ще потрібно перевірити. Це автоматичний тематичний відбір за правилами, а не підтвердження ефективності чи незалежна експертна оцінка. Прочитайте оригінальну публікацію перед висновками.\n\nНауковий статус: arXiv є репозитарієм препринтів. Розміщення роботи там саме по собі не означає, що вона пройшла незалежне рецензування. Перевіряйте статус публікації в першоджерелі.\n\nРедакційне застереження: система перевіряє RSS-метадані, дату, домен посилання та тематичні сигнали. Вона не підтверджує методологію дослідження й не замінює людську редакційну перевірку.",
+    "sourceDate": "2026-12-01",
+    "sources": [
+      {
+        "title": "Judge AI: A Case-Study of Large Language Models as Judges",
+        "publisher": "arXiv",
+        "url": "https://arxiv.org/abs/2611.35187",
+        "publishedDate": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "rss-2026-12-01-df328fe1a6fe",
+    "date": "2026-12-01",
+    "autoPublished": true,
+    "sourceType": "rss",
+    "feedName": "arXiv — Штучний інтелект",
+    "feedId": "arxiv-ai",
+    "sourceDomain": "arxiv.org",
+    "filterVersion": "2.7",
+    "editorialStatus": "approved",
+    "editorialDecisionSource": "automatic",
+    "editorialLabel": "Безпека та виклики",
+    "feedKind": "ai_topic",
+    "sourceDescription": "arXiv:2611.35273v1 Announce Type: new Abstract: A potential connection between creativity and hallucinations in large language models has been previously discussed, but their relationship is still not well understood and current evidence is primarily correlational. In this work, we study this question using mechanistic interpretability and targeted internal interventions. We localize components associated with creativity by predicting creativity metrics across established creativity benchmarks. We then intervene on these components and measure the resulting changes in factuality benchmarks. Across settings, we observe a component-level trade-off: selectively attenuating a small subset of creativity-linked components reduces creativity metrics while improving factual performance under fixed decoding. These results provide intervention-based evidence that internal computations supporting creative generation can also contribute to hallucination-prone behavior. We also observe strong alignment between creativity steering directions and hallucination-associated directions across models, providing complementary geometric evidence for a shared representational axis underlying this trade-off. Together, these findings suggest that the creativity-hallucination trade-off is not merely a behavioral phenomenon but a structural property of how these models internally represent and generate text.",
+    "selectionReason": "напрям: Надійність ШІ; ознаки користі: benchmark, benchmarks, support",
+    "evidenceLevel": "дослідження або оцінювання потенційного застосування",
+    "category": "Надійність ШІ",
+    "title": "Creativity and Hallucinations Share Mechanisms in LLMs",
+    "summary": "arXiv:2611.35273v1 Announce Type: new Abstract: A potential connection between creativity and hallucinations in large language models has been previously discussed, but their relationship is still not well understood and current evidence is primarily correlational. In this work, we study this question using mechanistic interpretability and targeted…",
+    "body": "Матеріал автоматично відібрано зі стрічки arXiv. Заголовок, дата та опис отримані з RSS-каналу видавця.\n\nКороткий опис від першоджерела:\narXiv:2611.35273v1 Announce Type: new Abstract: A potential connection between creativity and hallucinations in large language models has been previously discussed, but their relationship is still not well understood and current evidence is primarily correlational. In this work, we study this question using mechanistic interpretability and targeted internal interventions. We localize components associated with creativity by predicting creativity metrics across established creativity benchmarks. We then intervene on these components and measure the resulting changes in factuality benchmarks. Across settings, we observe a component-level trade-off: selectively attenuating a small subset of creativity-linked components reduces creativity metrics while improving factual performance under fixed decoding. These results provide intervention-based evidence that internal computations supporting creative generation can also contribute to hallucination-prone behavior. We also observe strong alignment between creativity steering directions and hallucination-associated directions across models, providing complementary geometric evidence for a shared representational axis underlying this trade-off. Together, these findings suggest that the creativity-hallucination trade-off is not merely a behavioral phenomenon but a structural property of how these models internally represent and generate text.\n\nРедакційна класифікація: напрям: Надійність ШІ; ознаки користі: benchmark, benchmarks, support. Рівень свідчень: дослідження або оцінювання потенційного застосування. Це автоматичний тематичний відбір за правилами, а не підтвердження ефективності чи незалежна експертна оцінка. Прочитайте оригінальну публікацію перед висновками.\n\nНауковий статус: arXiv є репозитарієм препринтів. Розміщення роботи там саме по собі не означає, що вона пройшла незалежне рецензування. Перевіряйте статус публікації в першоджерелі.\n\nРедакційне застереження: система перевіряє RSS-метадані, дату, домен посилання та тематичні сигнали. Вона не підтверджує методологію дослідження й не замінює людську редакційну перевірку.",
+    "sourceDate": "2026-12-01",
+    "sources": [
+      {
+        "title": "Creativity and Hallucinations Share Mechanisms in LLMs",
+        "publisher": "arXiv",
+        "url": "https://arxiv.org/abs/2611.35273",
+        "publishedDate": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "rss-2026-12-01-c88c45e2fcf3",
+    "date": "2026-12-01",
+    "autoPublished": true,
+    "sourceType": "rss",
+    "feedName": "arXiv — Штучний інтелект",
+    "feedId": "arxiv-ai",
+    "sourceDomain": "arxiv.org",
+    "filterVersion": "2.7",
+    "editorialStatus": "approved",
+    "editorialDecisionSource": "automatic",
+    "editorialLabel": "Перспективний розвиток",
+    "feedKind": "ai_topic",
+    "sourceDescription": "arXiv:2611.35773v1 Announce Type: new Abstract: In medical question answering, agreement among independently sampled answers can help determine when to defer to a clinician. Multi-agent consultation lets agents revise their answers after reading a report synthesised from their initial analyses, so the same report can influence multiple votes. We tested how consultation changes the ability of vote agreement to identify incorrect answers. For each of three open-weight models, we ran a nine-call consultation protocol on MedQA-USMLE and a 2,000-question subset of VM14K, a Vietnamese medical question-answering benchmark. We recorded every vote before and after consultation. Consultation increased unanimity in every model-benchmark setting and reduced the AUROC of vote agreement for detecting incorrect answers from 62-69 to 54-57, near the chance level of 50. Dissenting agents tended to adopt the initial majority answer even when it was incorrect, and a simulation showed that this alone is enough to explain the loss. On MedQA-USMLE, among answers that were unanimous after consultation, accuracy was 81-94% when the initial votes were unanimous and 58-63% when the initial votes were split 2-1. In additional experiments on the VM14K subset, the decline in AUROC persisted in a council of three different models and in a variant in which agents read one another's full analyses. These results support using agreement among pre-consultation votes to guide deferral.",
+    "selectionReason": "напрям: Медицина; ознаки користі: benchmark, support, reduce",
+    "evidenceLevel": "дослідження або оцінювання потенційного застосування",
+    "category": "Медицина",
+    "title": "Multi-agent LLM consultation increases agreement but weakens it as a deferral signal in medical question answering",
+    "summary": "arXiv:2611.35773v1 Announce Type: new Abstract: In medical question answering, agreement among independently sampled answers can help determine when to defer to a clinician. Multi-agent consultation lets agents revise their answers after reading a report synthesised from their initial analyses, so the same report can influence multiple votes. We tested how…",
+    "body": "Матеріал автоматично відібрано зі стрічки arXiv. Заголовок, дата та опис отримані з RSS-каналу видавця.\n\nКороткий опис від першоджерела:\narXiv:2611.35773v1 Announce Type: new Abstract: In medical question answering, agreement among independently sampled answers can help determine when to defer to a clinician. Multi-agent consultation lets agents revise their answers after reading a report synthesised from their initial analyses, so the same report can influence multiple votes. We tested how consultation changes the ability of vote agreement to identify incorrect answers. For each of three open-weight models, we ran a nine-call consultation protocol on MedQA-USMLE and a 2,000-question subset of VM14K, a Vietnamese medical question-answering benchmark. We recorded every vote before and after consultation. Consultation increased unanimity in every model-benchmark setting and reduced the AUROC of vote agreement for detecting incorrect answers from 62-69 to 54-57, near the chance level of 50. Dissenting agents tended to adopt the initial majority answer even when it was incorrect, and a simulation showed that this alone is enough to explain the loss. On MedQA-USMLE, among answers that were unanimous after consultation, accuracy was 81-94% when the initial votes were unanimous and 58-63% when the initial votes were split 2-1. In additional experiments on the VM14K subset, the decline in AUROC persisted in a council of three different models and in a variant in which agents read one another's full analyses. These results support using agreement among pre-consultation votes to guide deferral.\n\nРедакційна класифікація: напрям: Медицина; ознаки користі: benchmark, support, reduce. Рівень свідчень: дослідження або оцінювання потенційного застосування. Це автоматичний тематичний відбір за правилами, а не підтвердження ефективності чи незалежна експертна оцінка. Прочитайте оригінальну публікацію перед висновками.\n\nНауковий статус: arXiv є репозитарієм препринтів. Розміщення роботи там саме по собі не означає, що вона пройшла незалежне рецензування. Перевіряйте статус публікації в першоджерелі.\n\nРедакційне застереження: система перевіряє RSS-метадані, дату, домен посилання та тематичні сигнали. Вона не підтверджує методологію дослідження й не замінює людську редакційну перевірку.",
+    "sourceDate": "2026-12-01",
+    "sources": [
+      {
+        "title": "Multi-agent LLM consultation increases agreement but weakens it as a deferral signal in medical question answering",
+        "publisher": "arXiv",
+        "url": "https://arxiv.org/abs/2611.35773",
+        "publishedDate": "2026-12-01"
+      }
+    ]
+  },
+  {
     "id": "editorial-ukraine-rebuild-20261126",
     "date": "2026-11-26",
     "autoPublished": false,
@@ -4400,7 +4490,7 @@
     ],
     "editorialStatus": "needs_review",
     "editorialReviewReason": "не виявлено достатньо чіткого напряму користі для людей",
-    "sourceDescription": "arXiv:2611.22113v3 Announce Type: replace Abstract: Alongside memory storage and retrieval, a fundamental challenge in long-term LLM agent systems is how the agent should act when stored memories conflict with an evolving world. Facts often go stale without explicit deletion, so the conflict surfaces before the store is refreshed: delayed feedback shows that acting on one outdated record hurt, but not whether suppression should stay on that fact (a local policy) or extend to other stored facts (a global policy). Existing systems hard-code one of these scopes at design time. We formulate this online choice, under hidden validity and delayed feedback, as memory conflict governance, and propose RegimeCouncil, a lightweight router that keeps both scopes as advisors and arbitrates between them without retraining the LLM. Each memory-assisted response is scored against a no-memory anchor, by off-path paired comparison or by inverse-propensity estimation from the executed action alone. A Local Advisor tracks only the queried fact, a Global Advisor pools recent outcomes across the store, and an asymmetric Meta Governor follows Local by default, switching to Global only when pooling yields a strictly positive recent utility margin. We prove that using delayed outcomes escapes the prompt-only regret floor, that neither fixed scope suffices alone, and that this margin gate switches within bounded time. On LongMemEval streams, historical drift in TempLAMA and TAQA, delays $\\tau \\in [1, 96]$, and sparse or bandit feedback, with Qwen3-30B-A3B and GPT-4o, RegimeCouncil outperforms the better fixed scope in all 30 held-out settings, by 5.2-7.3 points on disagreement episodes and +27.9 points over standalone cold-start fallback under clustered shifts, while cutting harmful stale-memory use at microsecond overhead.",
+    "sourceDescription": "arXiv:2611.22113v4 Announce Type: replace Abstract: A fundamental challenge in long-term LLM agent memory is not only storing and retrieving facts, but deciding how to use them when they conflict with a changing world. Facts often become stale without explicit deletion, so conflicts appear before the store is refreshed. Delayed feedback may show that using an outdated record hurt on one query, but not whether suppression should remain fact-local (confined to that fact) or become store-wide (making the agent more conservative elsewhere). Existing systems typically fix one sharing scope at design time, whereas the appropriate scope is unknown at decision time and must be inferred online from delayed outcomes. We formulate this online choice as memory conflict governance under hidden validity and delayed feedback, and propose RegimeCouncil, a lightweight router that arbitrates between a fact-local advisor and a store-wide advisor without retraining the LLM. Each memory-assisted response is scored against a no-memory anchor via off-path paired comparison or inverse-propensity estimation from executed actions alone: a local advisor tracks the queried fact, a global advisor pools recent outcomes across the store, and an asymmetric meta-governor defaults to the local advisor unless pooling yields a strictly positive recent utility margin. We prove that delayed outcomes escape the prompt-only regret floor, that neither fixed scope suffices alone, and that switching completes within bounded time under bounded feedback delay. Across LongMemEval, historical drift in TempLAMA and TAQA, delays up to 96 episodes, and sparse or bandit feedback with Qwen3-30B-A3B and GPT-4o, RegimeCouncil outperforms the stronger fixed scope in all 30 held-out settings, gaining 5.2-7.3 points on disagreement episodes and +27.9 points over standalone cold-start fallback under clustered shifts while reducing harmful stale-memory exposures at microsecond-level overhead.",
     "feedKind": "ai_topic",
     "feedId": "arxiv-ai",
     "sourceDomain": "arxiv.org"

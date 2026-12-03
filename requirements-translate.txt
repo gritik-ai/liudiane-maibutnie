@@ -1,5 +1,5 @@
-# Runtime dependencies for offline Argos en→uk with ARGOS_CHUNK_TYPE=NONE.
-# SpaCy and Stanza are deliberately omitted: this workflow does not use them.
+# Runtime dependencies for the offline Argos en→uk translator.
+# The translation job uses ARGOS_CHUNK_TYPE=NONE, so SpaCy/Stanza are not needed.
 ctranslate2>=4.9.0,<5
 minisbd>=0.9.5,<1
 packaging>=24

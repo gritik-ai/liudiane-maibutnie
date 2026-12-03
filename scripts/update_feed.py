@@ -21,6 +21,8 @@ from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from pathlib import Path
+
+from translation import Translator, load_offline_translator, localize_rss_article
 from urllib.parse import urlparse, urlunparse
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,7 +32,7 @@ MAX_NEW_ITEMS_PER_RUN = 10
 MAX_ITEMS_PER_DOMAIN_PER_RUN = 3
 MAX_TOTAL_ITEMS = 200
 MIN_DESCRIPTION_LENGTH = 40
-FILTER_VERSION = "2.7"
+FILTER_VERSION = "2.8"
 SOURCE_STATS_FILE = ROOT / "content" / "source_stats.json"
 MAX_FEED_BYTES = 2_500_000
 FEED_RETRIES = 3
@@ -665,6 +667,7 @@ def is_auto_rss(article: dict[str, object]) -> bool:
 def prune_existing(
     existing: list[dict[str, object]],
     fetched_index: dict[str, tuple[dict[str, object], dict[str, str]]] | None = None,
+    translator: Translator | None = None,
 ) -> tuple[list[dict[str, object]], int, int, int, int]:
     """Reassess legacy RSS cards without deleting them.
 
@@ -684,10 +687,53 @@ def prune_existing(
             kept.append(article)
             continue
 
-        title = str(article.get("title", ""))
-        stored_description = str(article.get("sourceDescription", "") or "")
+        title = str(article.get("originalTitle") or article.get("title", ""))
+        stored_description = str(
+            article.get("originalDescription")
+            or article.get("sourceDescription", "")
+            or ""
+        )
         link = normalized_url(source_url(article))
         recovered = fetched_index.get(link)
+
+        # Refresh the source-language fields before attempting a first translation.
+        if recovered and translator is not None and article.get("translationStatus") not in {
+            "machine_translated", "source_ukrainian", "human_reviewed"
+        }:
+            _recovered_feed, recovered_row = recovered
+            refreshed_title = plain_text(recovered_row.get("title", ""))[:180]
+            refreshed_description = plain_text(recovered_row.get("description", ""))[:4000]
+            if refreshed_title:
+                title = refreshed_title
+                article["originalTitle"] = refreshed_title
+                article["title"] = refreshed_title
+            if len(refreshed_description) >= MIN_DESCRIPTION_LENGTH:
+                stored_description = refreshed_description
+                article["originalDescription"] = refreshed_description
+                article["sourceDescription"] = refreshed_description
+
+        # Translate legacy English RSS records locally. Never silently publish
+        # an untranslated automatic record when the model is unavailable or fails.
+        if translator is not None and article.get("translationStatus") not in {
+            "machine_translated", "source_ukrainian", "human_reviewed"
+        }:
+            try:
+                localize_rss_article(article, translator)
+                article.pop("translationReviewReason", None)
+                print(f"[UK-TRANSLATED] {article.get('title', title)}")
+            except Exception as exc:
+                article["translationStatus"] = "needs_translation"
+                article["translationReviewReason"] = str(exc)[:240]
+                if article.get("editorialDecisionSource") != "human":
+                    article["editorialStatus"] = "needs_review"
+                    article["editorialReviewReason"] = "потрібен перевірений український переклад: " + str(exc)[:180]
+                review_count += 1
+                print(f"[UK-TRANSLATION-REVIEW] {title or 'Без назви'} — {exc}; запис збережено")
+                kept.append(article)
+                after = json.dumps(article, ensure_ascii=False, sort_keys=True)
+                if after != before:
+                    updated += 1
+                continue
 
         # A human editorial decision is authoritative until an editor explicitly
         # returns the record to automatic review. Never silently overwrite it.
@@ -719,8 +765,8 @@ def prune_existing(
                 updated += 1
             continue
         feed: dict[str, object] = {"kind": str(article.get("feedKind") or "ai_topic")}
-        canonical_title = title
-        description = stored_description
+        canonical_title = str(article.get("originalTitle") or title)
+        description = str(article.get("originalDescription") or stored_description)
         if recovered:
             recovered_feed, row = recovered
             feed = recovered_feed
@@ -874,7 +920,10 @@ def build_source_stats(
     for article in combined:
         if not isinstance(article, dict):
             continue
-        if article.get("autoPublished") and article.get("editorialStatus") != "approved":
+        if article.get("autoPublished") and (
+            article.get("editorialStatus") != "approved"
+            or article.get("translationStatus") not in {"machine_translated", "source_ukrainian", "human_reviewed"}
+        ):
             continue
         domain = str(article.get("sourceDomain") or canonical_domain(source_url(article)))
         if not domain:
@@ -909,13 +958,29 @@ def build_source_stats(
                 if isinstance(article, dict)
                 and isinstance(article.get("title"), str)
                 and isinstance(article.get("body"), str)
-                and (not article.get("autoPublished") or article.get("editorialStatus") == "approved")
+                and (
+                    not article.get("autoPublished")
+                    or (
+                        article.get("editorialStatus") == "approved"
+                        and article.get("translationStatus") in {"machine_translated", "source_ukrainian", "human_reviewed"}
+                    )
+                )
             ),
             "needsReview": sum(
                 1 for article in combined
                 if isinstance(article, dict) and article.get("editorialStatus") == "needs_review"
             ),
             "manualRecords": sum(1 for article in combined if isinstance(article, dict) and not is_auto_rss(article)),
+            "localizedRssRecords": sum(
+                1 for article in combined
+                if isinstance(article, dict) and is_auto_rss(article)
+                and article.get("translationStatus") in {"machine_translated", "source_ukrainian", "human_reviewed"}
+            ),
+            "pendingTranslation": sum(
+                1 for article in combined
+                if isinstance(article, dict) and is_auto_rss(article)
+                and article.get("translationStatus") not in {"machine_translated", "source_ukrainian", "human_reviewed"}
+            ),
         },
         "methodology": (
             "Кількість доменів обчислюється за першоджерелами схвалених матеріалів. "
@@ -932,6 +997,16 @@ def write_json_atomic(path: Path, data: object) -> None:
 
 
 def main() -> int:
+    try:
+        translator = load_offline_translator()
+    except Exception as exc:
+        print(
+            f"[TRANSLATION-ERROR] Локальну модель en→uk не завантажено: {exc}. "
+            "RSS-бібліотеку не змінено, щоб не публікувати англомовні записи.",
+            file=sys.stderr,
+        )
+        return 4
+
     now = datetime.now(timezone.utc)
     cutoff = now - timedelta(days=MAX_AGE_DAYS)
     existing_original = load_existing()
@@ -984,7 +1059,9 @@ def main() -> int:
         return 1
 
     fetched_index = index_fetched_entries(fetched)
-    existing, removed_existing, restored_existing, metadata_updated, review_existing = prune_existing(existing_original, fetched_index)
+    existing, removed_existing, restored_existing, metadata_updated, review_existing = prune_existing(
+        existing_original, fetched_index, translator
+    )
     existing, duplicate_existing, seen_urls, seen_titles, seen_dois = dedupe_existing(existing)
 
     candidates: list[dict[str, object]] = []
@@ -1087,7 +1164,20 @@ def main() -> int:
         print("[ERROR] Контроль ручних матеріалів не пройдено. Бібліотеку не змінено.", file=sys.stderr)
         return 3
 
-    # Build source-by-source counters from this run and the approved library.
+    # Translate selected records only after source-diversity limits are applied.
+    translated_additions = 0
+    for article in additions:
+        try:
+            localize_rss_article(article, translator)
+            translated_additions += 1
+        except Exception as exc:
+            article["translationStatus"] = "needs_translation"
+            article["translationReviewReason"] = str(exc)[:240]
+            article["editorialStatus"] = "needs_review"
+            article["editorialReviewReason"] = "потрібен перевірений український переклад: " + str(exc)[:180]
+            print(f"[UK-TRANSLATION-REVIEW] {article.get('originalTitle') or article.get('title')} — {exc}; приховано до перевірки")
+
+    # Build source-by-source counters from the approved, localized library.
     totals = {
         "successfulFeeds": success_count,
         "totalFeeds": len(FEEDS),
@@ -1099,6 +1189,7 @@ def main() -> int:
         "tooOld": too_old_count,
         "shortDescriptions": short_count,
         "deferredByDiversityCap": max(0, deferred_count),
+        "translated": translated_additions,
     }
     source_stats = build_source_stats(combined, feed_runs, totals)
 
@@ -1107,6 +1198,16 @@ def main() -> int:
     print(f"Початковий склад бібліотеки: {initial_count} (ручних: {manual_count}; автоматичних RSS: {rss_count}).")
     print(f"Оновлено редакційні метадані існуючих матеріалів: {metadata_updated}.")
     print(f"Матеріалів залишено на редакційній перевірці: {review_existing}.")
+    localized_existing = sum(
+        1 for a in existing
+        if is_auto_rss(a) and a.get("translationStatus") in {"machine_translated", "source_ukrainian", "human_reviewed"}
+    )
+    pending_translation = sum(
+        1 for a in existing
+        if is_auto_rss(a) and a.get("translationStatus") not in {"machine_translated", "source_ukrainian", "human_reviewed"}
+    )
+    print(f"RSS-матеріалів з українським текстом: {localized_existing}; очікують перекладу: {pending_translation}.")
+    print(f"Нових матеріалів перекладено локально: {translated_additions}.")
     human_decisions = sum(1 for a in existing if a.get("editorialDecisionSource") == "human")
     approved_count = sum(1 for a in existing if is_auto_rss(a) and a.get("editorialStatus") == "approved")
     rejected_library_count = sum(1 for a in existing if is_auto_rss(a) and a.get("editorialStatus") == "rejected")
@@ -1145,6 +1246,7 @@ def main() -> int:
     print(f"Додано {len(additions)} нових матеріал(ів). У бібліотеці тепер {len(combined)} запис(ів).")
     print(f"[INTEGRITY] Було {initial_count}; додано {len(additions)}; вилучено 0; стало {len(combined)}.")
     print(f"[INTEGRITY] Ручних матеріалів збережено: {manual_count}; жоден існуючий запис автоматично не видалено.")
+    print("[UKRAINIAN] RSS-матеріали публікуються лише після підготовки українського тексту; оригінал збережено для звірки.")
     print(f"[SOURCE-STATS] Оновлено {SOURCE_STATS_FILE.relative_to(ROOT)}.")
     for article in additions:
         print(f" - {article['date']} | [{article['category']}] {article['title']}")

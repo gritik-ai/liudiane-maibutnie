@@ -67,8 +67,11 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Встановити локальний рушій перекладу
+      - name: Встановити мінімальні залежності локального перекладу
         run: python -m pip install --disable-pip-version-check -r requirements-translate.txt
+
+      - name: Встановити Argos Translate без зайвих NLP-модулів
+        run: python -m pip install --disable-pip-version-check --no-deps argostranslate==1.11.0
 
       - name: Підготувати та перевірити модель en→uk
         run: |
@@ -104,8 +107,11 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-argos-en-uk-
 
-      - name: Встановити локальний рушій перекладу
+      - name: Встановити мінімальні залежності локального перекладу
         run: python -m pip install --disable-pip-version-check -r requirements-translate.txt
+
+      - name: Встановити Argos Translate без зайвих NLP-модулів
+        run: python -m pip install --disable-pip-version-check --no-deps argostranslate==1.11.0
 
       - name: Підготувати відкриту модель en→uk
         run: python scripts/setup_translation.py

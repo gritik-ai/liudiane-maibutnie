@@ -1,1 +1,7 @@
-argostranslate==1.11.0
+# Runtime dependencies for offline Argos en→uk with ARGOS_CHUNK_TYPE=NONE.
+# SpaCy and Stanza are deliberately omitted: this workflow does not use them.
+ctranslate2>=4.9.0,<5
+minisbd>=0.9.5,<1
+packaging>=24
+sacremoses>=0.0.53,<0.2
+sentencepiece>=0.2.3,<0.3

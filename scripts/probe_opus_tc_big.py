@@ -68,7 +68,7 @@ def main() -> None:
 
     def clean_arxiv_prefix(text: str) -> str:
         return re.sub(
-            r"^arXiv:\\S+\\s+(?:Announce Type:.*?\\s+)?Abstract:\\s*",
+            r"^arXiv:\S+\s+(?:Announce Type:.*?\s+)?Abstract:\s*",
             "",
             text.strip(),
             flags=re.IGNORECASE,
@@ -78,7 +78,7 @@ def main() -> None:
         # Match the site's sentence-aware chunking so long abstracts are tested fairly.
         chunks: list[str] = []
         current = ""
-        for sentence in re.split(r"(?<=[.!?])\\s+", re.sub(r"\\s+", " ", text).strip()):
+        for sentence in re.split(r"(?<=[.!?])\s+", re.sub(r"\s+", " ", text).strip()):
             sentence = sentence.strip()
             if not sentence:
                 continue
@@ -124,7 +124,7 @@ def main() -> None:
         clean_description = clean_arxiv_prefix(original_description)
         opus_title = translate(original_title, 128)
         opus_description = translate(clean_description, 256)
-        print(f"\\n===== SAMPLE {index}: {item_id} =====")
+        print(f"\n===== SAMPLE {index}: {item_id} =====")
         print(f"SOURCE TITLE: {original_title}")
         print(f"ARGOS TITLE:  {item.get('title', '')}")
         print(f"OPUS TITLE:   {opus_title}")

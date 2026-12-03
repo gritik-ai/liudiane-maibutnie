@@ -153,7 +153,7 @@
   };
   const roleNames={citizen:'громадянина або волонтера',teacher:'освітянина або наставника',researcher:'медика або науковця',community:'представника громади чи громадської організації',business:'підприємця або роботодавця',public:'представника публічної установи'};
   function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-  function isPublic(a){return !!a&&typeof a.title==='string'&&typeof a.body==='string'&&(!a.autoPublished||a.editorialStatus==='approved');}
+  function isPublic(a){return !!a&&typeof a.title==='string'&&typeof a.body==='string'&&(!a.autoPublished||(a.editorialStatus==='approved'&&['machine_translated','source_ukrainian','human_reviewed'].includes(a.translationStatus)));}
   function categoryOf(a){return String(a.category||'').trim();}
   function dateLabel(v){if(!v)return 'Дата не вказана';const d=new Date(String(v).slice(0,10)+'T12:00:00');return Number.isNaN(d.getTime())?'Дата не вказана':new Intl.DateTimeFormat('uk-UA',{day:'numeric',month:'short',year:'numeric'}).format(d);}
   function generate(){

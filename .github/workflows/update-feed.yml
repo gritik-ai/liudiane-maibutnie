@@ -52,6 +52,31 @@ jobs:
       - name: Перевірити SEO-сторінки та sitemap
         run: python scripts/build_site.py --check
 
+  translation-model-check:
+    name: Перевірка локальної моделі перекладу en→uk
+    if: github.event_name == 'pull_request'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Отримати репозиторій
+        uses: actions/checkout@v7
+
+      - name: Налаштувати Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Встановити локальний рушій перекладу
+        run: python -m pip install --disable-pip-version-check -r requirements-translate.txt
+
+      - name: Підготувати та перевірити модель en→uk
+        run: |
+          python scripts/setup_translation.py
+          python -c "from translation import load_offline_translator; t=load_offline_translator(); print(t.translate('Research can improve the quality of life.'))"
+        env:
+          ARGOS_CHUNK_TYPE: NONE
+
   update-feed:
     name: Оновлення RSS-бібліотеки
     if: github.event_name != 'pull_request' && inputs.test_only != true

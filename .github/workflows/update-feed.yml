@@ -70,8 +70,8 @@ jobs:
       - name: Встановити мінімальні залежності локального перекладу
         run: python -m pip install --disable-pip-version-check -r requirements-translate.txt
 
-      - name: Встановити Argos Translate без зайвих NLP-модулів
-        run: python -m pip install --disable-pip-version-check --no-deps argostranslate==1.11.0
+      - name: Встановити Argos Translate із зафіксованого upstream-коміту
+        run: python -m pip install --disable-pip-version-check --no-deps "git+https://github.com/argosopentech/argos-translate.git@5d65831325b9a7971431e532d2e8c98e0c577090"
 
       - name: Підготувати та перевірити модель en→uk
         run: |
@@ -110,8 +110,8 @@ jobs:
       - name: Встановити мінімальні залежності локального перекладу
         run: python -m pip install --disable-pip-version-check -r requirements-translate.txt
 
-      - name: Встановити Argos Translate без зайвих NLP-модулів
-        run: python -m pip install --disable-pip-version-check --no-deps argostranslate==1.11.0
+      - name: Встановити Argos Translate із зафіксованого upstream-коміту
+        run: python -m pip install --disable-pip-version-check --no-deps "git+https://github.com/argosopentech/argos-translate.git@5d65831325b9a7971431e532d2e8c98e0c577090"
 
       - name: Підготувати відкриту модель en→uk
         run: python scripts/setup_translation.py

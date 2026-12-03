@@ -1,31 +1,31 @@
 [
   {
-    "id": "rss-2026-12-01-a78d2b622948",
-    "date": "2026-12-01",
+    "id": "rss-2026-12-02-9e3dd3a9a487",
+    "date": "2026-12-02",
     "autoPublished": true,
     "sourceType": "rss",
-    "feedName": "NASA — Наука і технології",
-    "feedId": "nasa-news",
-    "sourceDomain": "nasa.gov",
+    "feedName": "UN News — Клімат і довкілля",
+    "feedId": "un-climate",
+    "sourceDomain": "un.org",
     "filterVersion": "2.7",
     "editorialStatus": "approved",
     "editorialDecisionSource": "automatic",
     "editorialLabel": "Перспективний розвиток",
     "feedKind": "institutional",
-    "sourceDescription": "Scientists at NASA have created BridgeRNA, an open-source machine learning model trained on biological data, opening the door for studies that could improve health outcomes in space and on Earth.",
-    "selectionReason": "напрям: Медицина; ознаки користі: support, improve",
+    "sourceDescription": "In Tabasco, Mexico, local communities are restoring coastal ecosystems to strengthen resilience and reduce the risk of disasters.",
+    "selectionReason": "напрям: Екологія; ознаки користі: reduce",
     "evidenceLevel": "перспективне дослідження; практичний ефект ще потрібно перевірити",
-    "category": "Медицина",
-    "title": "NASA Launches Foundation Model to Support Medical Research",
-    "summary": "Scientists at NASA have created BridgeRNA, an open-source machine learning model trained on biological data, opening the door for studies that could improve health outcomes in space and on Earth.",
-    "body": "Матеріал автоматично відібрано зі стрічки NASA. Заголовок, дата та опис отримані з RSS-каналу видавця.\n\nКороткий опис від першоджерела:\nScientists at NASA have created BridgeRNA, an open-source machine learning model trained on biological data, opening the door for studies that could improve health outcomes in space and on Earth.\n\nРедакційна класифікація: напрям: Медицина; ознаки користі: support, improve. Рівень свідчень: перспективне дослідження; практичний ефект ще потрібно перевірити. Це автоматичний тематичний відбір за правилами, а не підтвердження ефективності чи незалежна експертна оцінка. Прочитайте оригінальну публікацію перед висновками.\n\nРедакційне застереження: система перевіряє RSS-метадані, дату, домен посилання та тематичні сигнали. Вона не підтверджує методологію дослідження й не замінює людську редакційну перевірку.",
-    "sourceDate": "2026-12-01",
+    "category": "Екологія",
+    "title": "Communities in Mexico tackle climate change ‘for our children and grandchildren’",
+    "summary": "In Tabasco, Mexico, local communities are restoring coastal ecosystems to strengthen resilience and reduce the risk of disasters.",
+    "body": "Матеріал автоматично відібрано зі стрічки United Nations News. Заголовок, дата та опис отримані з RSS-каналу видавця.\n\nКороткий опис від першоджерела:\nIn Tabasco, Mexico, local communities are restoring coastal ecosystems to strengthen resilience and reduce the risk of disasters.\n\nРедакційна класифікація: напрям: Екологія; ознаки користі: reduce. Рівень свідчень: перспективне дослідження; практичний ефект ще потрібно перевірити. Це автоматичний тематичний відбір за правилами, а не підтвердження ефективності чи незалежна експертна оцінка. Прочитайте оригінальну публікацію перед висновками.\n\nРедакційне застереження: система перевіряє RSS-метадані, дату, домен посилання та тематичні сигнали. Вона не підтверджує методологію дослідження й не замінює людську редакційну перевірку.",
+    "sourceDate": "2026-12-02",
     "sources": [
       {
-        "title": "NASA Launches Foundation Model to Support Medical Research",
-        "publisher": "NASA",
-        "url": "https://science.nasa.gov/science-research/biological-foundation-model-open-source",
-        "publishedDate": "2026-12-01"
+        "title": "Communities in Mexico tackle climate change ‘for our children and grandchildren’",
+        "publisher": "United Nations News",
+        "url": "https://news.un.org/feed/view/en/story/2026/12/1168912",
+        "publishedDate": "2026-12-02"
       }
     ]
   },
@@ -214,6 +214,36 @@
         "title": "2026 Report: Executive Summary",
         "publisher": "International AI Safety Report",
         "url": "https://internationalaisafetyreport.org/publication/2026-report-executive-summary"
+      }
+    ]
+  },
+  {
+    "id": "rss-2026-12-01-a78d2b622948",
+    "date": "2026-12-01",
+    "autoPublished": true,
+    "sourceType": "rss",
+    "feedName": "NASA — Наука і технології",
+    "feedId": "nasa-news",
+    "sourceDomain": "nasa.gov",
+    "filterVersion": "2.7",
+    "editorialStatus": "approved",
+    "editorialDecisionSource": "automatic",
+    "editorialLabel": "Перспективний розвиток",
+    "feedKind": "institutional",
+    "sourceDescription": "Scientists at NASA have created BridgeRNA, an open-source machine learning model trained on biological data, opening the door for studies that could improve health outcomes in space and on Earth.",
+    "selectionReason": "напрям: Медицина; ознаки користі: support, improve",
+    "evidenceLevel": "перспективне дослідження; практичний ефект ще потрібно перевірити",
+    "category": "Медицина",
+    "title": "NASA Launches Foundation Model to Support Medical Research",
+    "summary": "Scientists at NASA have created BridgeRNA, an open-source machine learning model trained on biological data, opening the door for studies that could improve health outcomes in space and on Earth.",
+    "body": "Матеріал автоматично відібрано зі стрічки NASA. Заголовок, дата та опис отримані з RSS-каналу видавця.\n\nКороткий опис від першоджерела:\nScientists at NASA have created BridgeRNA, an open-source machine learning model trained on biological data, opening the door for studies that could improve health outcomes in space and on Earth.\n\nРедакційна класифікація: напрям: Медицина; ознаки користі: support, improve. Рівень свідчень: перспективне дослідження; практичний ефект ще потрібно перевірити. Це автоматичний тематичний відбір за правилами, а не підтвердження ефективності чи незалежна експертна оцінка. Прочитайте оригінальну публікацію перед висновками.\n\nРедакційне застереження: система перевіряє RSS-метадані, дату, домен посилання та тематичні сигнали. Вона не підтверджує методологію дослідження й не замінює людську редакційну перевірку.",
+    "sourceDate": "2026-12-01",
+    "sources": [
+      {
+        "title": "NASA Launches Foundation Model to Support Medical Research",
+        "publisher": "NASA",
+        "url": "https://science.nasa.gov/science-research/biological-foundation-model-open-source",
+        "publishedDate": "2026-12-01"
       }
     ]
   },
@@ -2802,8 +2832,8 @@
     "date": "2026-10-08",
     "autoPublished": true,
     "sourceType": "rss",
-    "feedName": "MIT News — Здоров'я і медицина",
-    "feedId": "mit-health",
+    "feedName": "MIT News — Освіта і навчання",
+    "feedId": "mit-education",
     "sourceDomain": "mit.edu",
     "filterVersion": "2.7",
     "editorialStatus": "approved",

@@ -26,7 +26,7 @@ DOMAIN_FEED = {"kind": "domain_topic", "requires_ai": True}
 
 class FakeTranslator:
     def translate(self, text: str) -> str:
-        return "Український переклад: " + text
+        return "Український переклад цього матеріалу: " + text
 
 
 class EditorialFilterV27Tests(unittest.TestCase):
@@ -582,8 +582,8 @@ class EditorialFilterV27Tests(unittest.TestCase):
 
     def test_source_stats_count_approved_library_by_canonical_domain(self):
         library = [
-            {"title": "A", "body": "text", "autoPublished": True, "editorialStatus": "approved", "translationStatus": "machine_translated", "sourceDomain": "arxiv.org", "sources": [{"publisher": "arXiv", "url": "https://arxiv.org/abs/1"}]},
-            {"title": "B", "body": "text", "autoPublished": True, "editorialStatus": "approved", "translationStatus": "machine_translated", "sourceDomain": "nasa.gov", "sources": [{"publisher": "NASA", "url": "https://www.nasa.gov/a"}]},
+            {"title": "A", "body": "text", "autoPublished": True, "sourceType": "rss", "editorialStatus": "approved", "translationStatus": "machine_translated", "sourceDomain": "arxiv.org", "sources": [{"publisher": "arXiv", "url": "https://arxiv.org/abs/1"}]},
+            {"title": "B", "body": "text", "autoPublished": True, "sourceType": "rss", "editorialStatus": "approved", "translationStatus": "machine_translated", "sourceDomain": "nasa.gov", "sources": [{"publisher": "NASA", "url": "https://www.nasa.gov/a"}]},
             {"title": "C", "body": "text", "autoPublished": True, "editorialStatus": "needs_review", "sourceDomain": "who.int", "sources": [{"publisher": "WHO", "url": "https://www.who.int/a"}]},
         ]
         stats = build_source_stats(library, [], {"added": 0})

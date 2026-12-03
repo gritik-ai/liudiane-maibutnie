@@ -69,8 +69,13 @@ def safe_date(value: Any) -> str:
 
 
 def is_public_article(article: dict[str, Any]) -> bool:
-    """Mirror the public-article filter used by index.html and analytics.html."""
-    return not article.get("autoPublished") or article.get("editorialStatus") == "approved"
+    """Only expose RSS records after an approved topic decision and Ukrainian localization."""
+    if not article.get("autoPublished"):
+        return True
+    return (
+        article.get("editorialStatus") == "approved"
+        and article.get("translationStatus") in {"machine_translated", "source_ukrainian", "human_reviewed"}
+    )
 
 
 def public_articles(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -84,7 +89,8 @@ def public_articles(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 
 def article_slug(article: dict[str, Any]) -> str:
-    title = plain_text(article.get("title")).lower().translate(TRANSLITERATION)
+    # Preserve already-published English source-based URLs after the visible title is translated.
+    title = plain_text(article.get("originalTitle") or article.get("title")).lower().translate(TRANSLITERATION)
     title = unicodedata.normalize("NFKD", title).encode("ascii", "ignore").decode("ascii")
     base = re.sub(r"[^a-z0-9]+", "-", title).strip("-")[:72].rstrip("-")
     suffix = re.sub(r"[^a-z0-9]+", "-", plain_text(article.get("id")).lower()).strip("-")[-12:]
@@ -138,6 +144,19 @@ def render_body(body: Any) -> str:
         if clean:
             rendered.append(f"<p>{html.escape(clean).replace(chr(10), '<br>')}</p>")
     return "\n".join(rendered)
+
+
+def render_original_source(article: dict[str, Any]) -> str:
+    original_title = plain_text(article.get("originalTitle"))
+    original_description = plain_text(article.get("originalDescription"))
+    if not original_title and not original_description:
+        return ""
+    title_html = f"<h3>{html.escape(original_title)}</h3>" if original_title else ""
+    description_html = f"<p>{html.escape(original_description)}</p>" if original_description else ""
+    return (
+        '<details class="original-source"><summary>Переглянути оригінал англійською</summary>'
+        + title_html + description_html + "</details>"
+    )
 
 
 def render_sources(article: dict[str, Any]) -> str:
@@ -276,7 +295,7 @@ def render_article_page(article: dict[str, Any], related: list[dict[str, Any]] |
     topic_labels = topic_terms(topic_id)
     topic_labels_html = "".join(f"<span class=\"topic-term\">{html.escape(term)}</span>" for term in topic_labels)
     published = safe_date(article.get("date") or article.get("sourceDate"))
-    modified = safe_date(article.get("editorialReviewedAt")) or published
+    modified = safe_date(article.get("editorialReviewedAt")) or safe_date(article.get("translationGeneratedAt")) or published
     canonical = article_url(article)
     source_type = "Автоматична тематична добірка" if article.get("autoPublished") else "Редакційний матеріал"
 
@@ -298,7 +317,13 @@ def render_article_page(article: dict[str, Any], related: list[dict[str, Any]] |
 
     related_html = render_related(article, related or [])
     sources_html = render_sources(article)
+    original_source_html = render_original_source(article)
     body_html = render_body(article.get("body")) or f"<p>{html.escape(description)}</p>"
+    translation_notice = (
+        '<span class="translation-notice">Машинний переклад · редактором не перевірено</span>'
+        if article.get("translationStatus") == "machine_translated"
+        else ""
+    )
     lastmod_text = f'<time datetime="{published}">{published}</time>' if published else ""
 
     return f"""<!doctype html>
@@ -336,6 +361,11 @@ def render_article_page(article: dict[str, Any], related: list[dict[str, Any]] |
     .body p{{margin:0 0 18px}}.sources{{border-top:1px solid var(--line);margin-top:28px;padding-top:18px}}
     .sources h2,.related h2{{font-size:20px;margin:0 0 12px}}.sources li,.related li{{margin:9px 0}}
     .source-type{{display:inline-block;font-size:11px;background:#f2f5f2;border-radius:99px;padding:4px 9px}}
+    .translation-notice{{display:inline-block;font-size:11px;background:#fff5df;color:#79541d;border-radius:99px;padding:4px 9px}}
+    .original-source{{border-top:1px solid var(--line);margin-top:24px;padding-top:16px;font-size:14px;color:#53645a}}
+    .original-source summary{{cursor:pointer;color:#23664f;font-weight:700}}
+    .original-source h3{{font-size:15px;margin:16px 0 6px;color:var(--ink)}}
+    .original-source p{{overflow-wrap:anywhere}}
     .related{{margin-top:20px}}footer{{padding:24px 0;color:var(--muted);font-size:12px}}footer a{{text-decoration:none}}
     @media(max-width:600px){{body{{font-size:16px}}main{{padding:24px 0 48px}}.summary{{font-size:17px}}}}
   </style>
@@ -351,8 +381,9 @@ def render_article_page(article: dict[str, Any], related: list[dict[str, Any]] |
       <h1>{html.escape(title)}</h1>
       <p class="summary">{html.escape(description)}</p>
       {f"<div class=\"topic-terms\" aria-label=\"Тематичні ключові фрази\">{topic_labels_html}</div>" if topic_labels_html else ""}
-      <div class="meta"><span>{html.escape(source_type)}</span>{f'<span>Опубліковано: {lastmod_text}</span>' if published else ''}</div>
+      <div class="meta"><span>{html.escape(source_type)}</span>{f'<span>Опубліковано: {lastmod_text}</span>' if published else ''}{translation_notice}</div>
       <div class="body">{body_html}</div>
+      {original_source_html}
       {sources_html}
     </article>
     {related_html}

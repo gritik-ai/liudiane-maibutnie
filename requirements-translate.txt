@@ -1,0 +1,7 @@
+# Runtime dependencies for the offline Argos en→uk translator.
+# The translation job uses ARGOS_CHUNK_TYPE=NONE, so SpaCy/Stanza are not needed.
+ctranslate2>=4.9.0,<5
+minisbd>=0.9.5,<1
+packaging>=24
+sacremoses>=0.0.53,<0.2
+sentencepiece>=0.2.3,<0.3

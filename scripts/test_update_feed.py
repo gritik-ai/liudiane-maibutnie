@@ -18,9 +18,15 @@ from update_feed import (
     FILTER_VERSION,
     validate_feed_payload,
 )
+from translation import localize_rss_article
 
 AI_FEED = {"kind": "ai_topic"}
 DOMAIN_FEED = {"kind": "domain_topic", "requires_ai": True}
+
+
+class FakeTranslator:
+    def translate(self, text: str) -> str:
+        return "Український переклад цього матеріалу: " + text
 
 
 class EditorialFilterV27Tests(unittest.TestCase):
@@ -404,6 +410,43 @@ class EditorialFilterV27Tests(unittest.TestCase):
         self.assertEqual(kept[0]["editorialStatus"], "needs_review")
         self.assertEqual(kept[0]["editorialNote"], "Waiting for full paper.")
 
+    def test_rss_article_is_translated_and_original_is_preserved(self):
+        article = {
+            "id": "rss-localize-1",
+            "title": "AI supports better access to medical care",
+            "summary": "A medical AI tool is being evaluated for patient access.",
+            "sourceDescription": "Researchers evaluate an AI tool that may support access to medical care for patients.",
+            "category": "Медицина",
+            "sourceDomain": "arxiv.org",
+            "feedId": "arxiv-ai",
+            "evidenceLevel": "дослідження або оцінювання потенційного застосування",
+            "sources": [{"url": "https://arxiv.org/abs/1234.4321"}],
+        }
+        result = localize_rss_article(article, FakeTranslator())
+        self.assertTrue(result)
+        self.assertEqual(article["translationStatus"], "machine_translated")
+        self.assertEqual(article["originalTitle"], "AI supports better access to medical care")
+        self.assertIn("Researchers evaluate", article["originalDescription"])
+        self.assertIn("Український переклад", article["title"])
+        self.assertIn("Практичний контекст", article["body"])
+        self.assertIn("arXiv", article["body"])
+        self.assertFalse(article["translationReviewed"])
+
+    def test_failed_translation_does_not_create_fake_localized_content(self):
+        class BrokenTranslator:
+            def translate(self, text: str) -> str:
+                return ""
+
+        article = {
+            "title": "An English research title",
+            "sourceDescription": "A sufficiently long English description of the original research.",
+            "category": "Медицина",
+        }
+        with self.assertRaises(ValueError):
+            localize_rss_article(article, BrokenTranslator())
+        self.assertNotIn("translationStatus", article)
+        self.assertEqual(article["title"], "An English research title")
+
     def test_automatic_record_is_published_without_human_review(self):
         feed = {"name": "arXiv AI", "publisher": "arXiv", "kind": "ai_topic", "preprint": True}
         row = {
@@ -502,7 +545,7 @@ class EditorialFilterV27Tests(unittest.TestCase):
             )
 
     def test_filter_version_is_27(self):
-        self.assertEqual(FILTER_VERSION, "2.7")
+        self.assertEqual(FILTER_VERSION, "2.8")
 
     def test_university_and_institutional_feeds_do_not_require_ai_keyword(self):
         new_ids = {
@@ -539,13 +582,15 @@ class EditorialFilterV27Tests(unittest.TestCase):
 
     def test_source_stats_count_approved_library_by_canonical_domain(self):
         library = [
-            {"title": "A", "body": "text", "autoPublished": True, "editorialStatus": "approved", "sourceDomain": "arxiv.org", "sources": [{"publisher": "arXiv", "url": "https://arxiv.org/abs/1"}]},
-            {"title": "B", "body": "text", "autoPublished": True, "editorialStatus": "approved", "sourceDomain": "nasa.gov", "sources": [{"publisher": "NASA", "url": "https://www.nasa.gov/a"}]},
+            {"title": "A", "body": "text", "autoPublished": True, "sourceType": "rss", "editorialStatus": "approved", "translationStatus": "machine_translated", "sourceDomain": "arxiv.org", "sources": [{"publisher": "arXiv", "url": "https://arxiv.org/abs/1"}]},
+            {"title": "B", "body": "text", "autoPublished": True, "sourceType": "rss", "editorialStatus": "approved", "translationStatus": "machine_translated", "sourceDomain": "nasa.gov", "sources": [{"publisher": "NASA", "url": "https://www.nasa.gov/a"}]},
             {"title": "C", "body": "text", "autoPublished": True, "editorialStatus": "needs_review", "sourceDomain": "who.int", "sources": [{"publisher": "WHO", "url": "https://www.who.int/a"}]},
         ]
         stats = build_source_stats(library, [], {"added": 0})
         self.assertEqual(stats["libraryDomainCount"], 2)
         self.assertEqual(stats["library"]["publicRecords"], 2)
+        self.assertEqual(stats["library"]["localizedRssRecords"], 2)
+        self.assertEqual(stats["library"]["pendingTranslation"], 0)
         self.assertEqual({row["domain"] for row in stats["libraryByDomain"]}, {"arxiv.org", "nasa.gov"})
 
 if __name__ == "__main__":

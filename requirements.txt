@@ -1,2 +1,3 @@
-# No third-party Python packages are required.
-# The RSS updater uses Python standard library only.
+# Core RSS parsing, filtering and SEO generation use Python's standard library.
+# The GitHub Actions feed update additionally installs the offline en→uk model
+# from requirements-translate.txt; no cloud translation API key is required.

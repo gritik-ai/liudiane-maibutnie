@@ -52,12 +52,40 @@ jobs:
       - name: Перевірити SEO-сторінки та sitemap
         run: python scripts/build_site.py --check
 
+  translation-model-check:
+    name: Перевірка локальної моделі перекладу en→uk
+    if: github.event_name == 'pull_request'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Отримати репозиторій
+        uses: actions/checkout@v7
+
+      - name: Налаштувати Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Встановити мінімальні залежності локального перекладу
+        run: python -m pip install --disable-pip-version-check -r requirements-translate.txt
+
+      - name: Встановити Argos Translate із зафіксованого upstream-коміту
+        run: python -m pip install --disable-pip-version-check --no-deps "git+https://github.com/argosopentech/argos-translate.git@5d65831325b9a7971431e532d2e8c98e0c577090"
+
+      - name: Підготувати та перевірити модель en→uk
+        run: |
+          python scripts/setup_translation.py
+          PYTHONPATH=scripts python -c "from translation import load_offline_translator; t=load_offline_translator(); print(t.translate('Research can improve the quality of life.'))"
+        env:
+          ARGOS_CHUNK_TYPE: NONE
+
   update-feed:
     name: Оновлення RSS-бібліотеки
     if: github.event_name != 'pull_request' && inputs.test_only != true
     needs: test
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     permissions:
       contents: write
     steps:
@@ -68,9 +96,32 @@ jobs:
         uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-translate.txt
+
+      - name: Кешувати локальну модель перекладу
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/share/argos-translate
+          key: ${{ runner.os }}-argos-en-uk-v1
+          restore-keys: |
+            ${{ runner.os }}-argos-en-uk-
+
+      - name: Встановити мінімальні залежності локального перекладу
+        run: python -m pip install --disable-pip-version-check -r requirements-translate.txt
+
+      - name: Встановити Argos Translate із зафіксованого upstream-коміту
+        run: python -m pip install --disable-pip-version-check --no-deps "git+https://github.com/argosopentech/argos-translate.git@5d65831325b9a7971431e532d2e8c98e0c577090"
+
+      - name: Підготувати відкриту модель en→uk
+        run: python scripts/setup_translation.py
+        env:
+          ARGOS_CHUNK_TYPE: NONE
 
       - name: Оновити добірку та статистику джерел
         run: python scripts/update_feed.py
+        env:
+          ARGOS_CHUNK_TYPE: NONE
 
       - name: Перегенерувати сторінки статей та sitemap
         run: python scripts/build_site.py --write

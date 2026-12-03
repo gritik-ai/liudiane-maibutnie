@@ -153,7 +153,7 @@
   };
   const roleNames={citizen:'громадянина або волонтера',teacher:'освітянина або наставника',researcher:'медика або науковця',community:'представника громади чи громадської організації',business:'підприємця або роботодавця',public:'представника публічної установи'};
   function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-  function isPublic(a){return !!a&&typeof a.title==='string'&&typeof a.body==='string'&&(!a.autoPublished||a.editorialStatus==='approved');}
+  function isPublic(a){return !!a&&typeof a.title==='string'&&typeof a.body==='string'&&(!a.autoPublished||(a.editorialStatus==='approved'&&['machine_translated','source_ukrainian','human_reviewed'].includes(a.translationStatus)));}
   function categoryOf(a){return String(a.category||'').trim();}
   function dateLabel(v){if(!v)return 'Дата не вказана';const d=new Date(String(v).slice(0,10)+'T12:00:00');return Number.isNaN(d.getTime())?'Дата не вказана':new Intl.DateTimeFormat('uk-UA',{day:'numeric',month:'short',year:'numeric'}).format(d);}
   function generate(){
@@ -170,7 +170,7 @@
   }
   const slugTranslit={'а':'a','б':'b','в':'v','г':'h','ґ':'g','д':'d','е':'e','є':'ye','ж':'zh','з':'z','и':'y','і':'i','ї':'yi','й':'i','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f','х':'kh','ц':'ts','ч':'ch','ш':'sh','щ':'shch','ь':'','ю':'yu','я':'ya','ё':'yo','ы':'y','ъ':'','э':'e'};
   function articlePath(article){
-    const title=String(article.title||'').toLocaleLowerCase('uk').replace(/[а-яіїєґёыъэ]/g,ch=>slugTranslit[ch]??ch).normalize('NFKD').replace(/[\u0300-\u036f]/g,'');
+    const title=String(article.originalTitle||article.title||'').toLocaleLowerCase('uk').replace(/[а-яіїєґёыъэ]/g,ch=>slugTranslit[ch]??ch).normalize('NFKD').replace(/[\u0300-\u036f]/g,'');
     const base=title.replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,72).replace(/-+$/,'')||'material';
     const suffix=String(article.id||'item').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(-12)||'item';
     return '/articles/'+base+'-'+suffix+'/';

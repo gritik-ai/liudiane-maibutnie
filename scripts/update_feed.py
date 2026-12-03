@@ -1209,7 +1209,7 @@ def main() -> int:
     print(f"RSS-матеріалів з українським текстом: {localized_existing}; очікують перекладу: {pending_translation}.")
     print(f"Нових матеріалів перекладено локально: {translated_additions}.")
     human_decisions = sum(1 for a in existing if a.get("editorialDecisionSource") == "human")
-    approved_count = sum(1 for a in existing if is_auto_rss(a) and a.get("editorialStatus") == "approved")
+    approved_count = sum(1 for a in existing if is_auto_rss(a) and a.get("editorialStatus") == "approved" and a.get("translationStatus") in {"machine_translated", "source_ukrainian", "human_reviewed"})
     rejected_library_count = sum(1 for a in existing if is_auto_rss(a) and a.get("editorialStatus") == "rejected")
     print(f"Людських редакційних рішень збережено: {human_decisions}.")
     print(f"Автоматично схвалених RSS-матеріалів у бібліотеці: {approved_count}.")

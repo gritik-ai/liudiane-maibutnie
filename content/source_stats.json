@@ -1,18 +1,19 @@
 {
   "schemaVersion": 1,
-  "filterVersion": "2.7",
-  "generatedAt": "2026-12-03T09:06:20.247666+00:00",
+  "filterVersion": "2.8",
+  "generatedAt": "2026-12-03T10:18:05.319125+00:00",
   "totals": {
-    "successfulFeeds": 20,
+    "successfulFeeds": 21,
     "totalFeeds": 27,
-    "itemsFetched": 1194,
-    "acceptedCandidates": 1,
-    "added": 1,
-    "rejected": 276,
-    "duplicates": 59,
+    "itemsFetched": 1224,
+    "acceptedCandidates": 0,
+    "added": 0,
+    "rejected": 304,
+    "duplicates": 62,
     "tooOld": 555,
     "shortDescriptions": 47,
-    "deferredByDiversityCap": 0
+    "deferredByDiversityCap": 0,
+    "translated": 0
   },
   "feedRuns": [
     {
@@ -269,17 +270,25 @@
       "publisher": "United Nations News",
       "domain": "un.org",
       "url": "https://news.un.org/feed/subscribe/en/news/topic/health/feed/rss.xml",
-      "status": "error",
-      "itemsFetched": 0,
+      "status": "ok",
+      "itemsFetched": 30,
       "acceptedCandidates": 0,
       "added": 0,
-      "rejected": 0,
-      "duplicates": 0,
+      "rejected": 28,
+      "duplicates": 2,
       "tooOld": 0,
       "shortDescriptions": 0,
       "deferredByDiversityCap": 0,
-      "rejectionReasons": {},
-      "error": "not well-formed (invalid token): line 1, column 0"
+      "rejectionReasons": {
+        "відсів: військове застосування або озброєння": 1,
+        "не виявлено достатньо чіткого напряму користі для людей": 12,
+        "неоднозначна тематика: Медицина / Права людини; потрібна редакційна перевірка": 1,
+        "визначено напрям «Медицина», але немає достатніх ознак застосування, оцінювання або суспільної користі": 10,
+        "недостатньо чіткий зв'язок із напрямом «Медицина»": 2,
+        "визначено напрям «Мир і безпека», але немає достатніх ознак застосування, оцінювання або суспільної користі": 1,
+        "визначено напрям «Економіка та добробут», але немає достатніх ознак застосування, оцінювання або суспільної користі": 1
+      },
+      "error": ""
     },
     {
       "id": "un-climate",
@@ -289,10 +298,10 @@
       "url": "https://news.un.org/feed/subscribe/en/news/topic/climate-change/feed/rss.xml",
       "status": "ok",
       "itemsFetched": 30,
-      "acceptedCandidates": 1,
-      "added": 1,
+      "acceptedCandidates": 0,
+      "added": 0,
       "rejected": 24,
-      "duplicates": 5,
+      "duplicates": 6,
       "tooOld": 0,
       "shortDescriptions": 0,
       "deferredByDiversityCap": 0,
@@ -575,7 +584,7 @@
   "libraryByDomain": [
     {
       "domain": "arxiv.org",
-      "count": 95,
+      "count": 99,
       "publishers": [
         "arXiv"
       ]
@@ -660,9 +669,11 @@
   "libraryDomainCount": 11,
   "library": {
     "totalRecords": 163,
-    "publicRecords": 150,
-    "needsReview": 13,
-    "manualRecords": 10
+    "publicRecords": 154,
+    "needsReview": 9,
+    "manualRecords": 10,
+    "localizedRssRecords": 152,
+    "pendingTranslation": 1
   },
   "methodology": "Кількість доменів обчислюється за першоджерелами схвалених матеріалів. Статистика RSS показує результати останнього запуску, а не доведений суспільний ефект."
 }

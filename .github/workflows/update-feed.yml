@@ -57,7 +57,7 @@ jobs:
     if: github.event_name != 'pull_request' && inputs.test_only != true
     needs: test
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     permissions:
       contents: write
     steps:
@@ -68,9 +68,29 @@ jobs:
         uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-translate.txt
+
+      - name: Кешувати локальну модель перекладу
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/share/argos-translate
+          key: ${{ runner.os }}-argos-en-uk-v1
+          restore-keys: |
+            ${{ runner.os }}-argos-en-uk-
+
+      - name: Встановити локальний рушій перекладу
+        run: python -m pip install --disable-pip-version-check -r requirements-translate.txt
+
+      - name: Підготувати відкриту модель en→uk
+        run: python scripts/setup_translation.py
+        env:
+          ARGOS_CHUNK_TYPE: NONE
 
       - name: Оновити добірку та статистику джерел
         run: python scripts/update_feed.py
+        env:
+          ARGOS_CHUNK_TYPE: NONE
 
       - name: Перегенерувати сторінки статей та sitemap
         run: python scripts/build_site.py --write

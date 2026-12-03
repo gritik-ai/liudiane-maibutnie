@@ -181,11 +181,11 @@
     const items=filtered.slice(0,limit);
     const note=document.getElementById('articleCountNote');
     if(note)note.textContent=filtered.length>items.length?'Показано '+items.length+' із '+filtered.length+' матеріалів. Решта — в архіві.':'Матеріалів у вибірці: '+filtered.length+'.';
-    grid.innerHTML=items.length?items.map(a=>`<article class="article"><div class="article-band"></div><div class="article-body"><div class="meta"><b>${escapeHTML(a.category)}</b><span>${formatDate(a.date)}</span>${a.editorialLabel?`<span class="article-auto">${escapeHTML(a.editorialLabel)}</span>`:''}${a.autoPublished?'<span class="article-auto">Автоматично опубліковано</span>':''}</div><h3>${escapeHTML(a.title)}</h3><p>${escapeHTML(a.summary)}</p><a class="read" href="${articlePath(a)}">Читати матеріал →</a></div></article>`).join(''):'<div class="empty">За цим запитом матеріалів не знайдено. Спробуйте іншу тему або пошукове слово.</div>';
+    grid.innerHTML=items.length?items.map(a=>`<article class="article"><div class="article-band"></div><div class="article-body"><div class="meta"><b>${escapeHTML(a.category)}</b><span>${formatDate(a.date)}</span>${a.editorialLabel?`<span class="article-auto">${escapeHTML(a.editorialLabel)}</span>`:''}${a.autoPublished?'<span class="article-auto">RSS-добірка</span>':''}${a.translationStatus==='machine_translated'?'<span class="article-auto">Машинний переклад</span>':''}</div><h3>${escapeHTML(a.title)}</h3><p>${escapeHTML(a.summary)}</p><a class="read" href="${articlePath(a)}">Читати матеріал →</a></div></article>`).join(''):'<div class="empty">За цим запитом матеріалів не знайдено. Спробуйте іншу тему або пошукове слово.</div>';
   }
   function openArticle(id){
     const a=allArticles().find(x=>x.id===id);if(!a)return;
-    document.getElementById('modalMeta').innerHTML=`<b>${escapeHTML(a.category)}</b><span>${formatDate(a.date)}</span>${a.editorialLabel?`<span class="article-auto">${escapeHTML(a.editorialLabel)}</span>`:''}${a.autoPublished?'<span class="article-auto">Автоматично опубліковано</span>':''}`;
+    document.getElementById('modalMeta').innerHTML=`<b>${escapeHTML(a.category)}</b><span>${formatDate(a.date)}</span>${a.editorialLabel?`<span class="article-auto">${escapeHTML(a.editorialLabel)}</span>`:''}${a.autoPublished?'<span class="article-auto">RSS-добірка</span>':''}${a.translationStatus==='machine_translated'?'<span class="article-auto">Машинний переклад</span>':''}`;
     document.getElementById('modalTitle').textContent=a.title;
     document.getElementById('modalContent').textContent=a.body;
     const box=document.getElementById('modalSources'), list=document.getElementById('modalSourceList');
@@ -214,15 +214,17 @@
       const data=await response.json();
       if(!Array.isArray(data))throw new Error('Невірний формат бібліотеки');
       const allRemoteRecords=data.filter(a=>a&&typeof a.title==='string'&&typeof a.body==='string');
-      // Automatic records marked needs_review or duplicate remain stored in GitHub,
-      // including missing status, are hidden until explicitly approved. Manual editorial articles remain visible.
-      remoteArticles=allRemoteRecords.filter(a=>!a.autoPublished||a.editorialStatus==='approved');
+      // Only approved RSS records with a Ukrainian version are public; originals remain in the source fields.
+      const hasUkrainianText=a=>['machine_translated','source_ukrainian','human_reviewed'].includes(a.translationStatus);
+      remoteArticles=allRemoteRecords.filter(a=>!a.autoPublished||(a.editorialStatus==='approved'&&hasUkrainianText(a)));
       const approvedAuto=remoteArticles.filter(a=>a.autoPublished===true);
-      const heldAuto=allRemoteRecords.filter(a=>a.autoPublished===true&&a.editorialStatus==='needs_review').length;
+      const heldAuto=allRemoteRecords.filter(a=>a.autoPublished===true&&(a.editorialStatus==='needs_review'||!hasUkrainianText(a))).length;
       const rejectedAuto=allRemoteRecords.filter(a=>a.autoPublished===true&&a.editorialStatus==='rejected').length;
       const duplicateAuto=allRemoteRecords.filter(a=>a.autoPublished===true&&a.editorialStatus==='duplicate').length;
       const latest=approvedAuto.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''))[0];
-      status.textContent=`Автоматична публікація RSS · остання публікація: ${latest?formatDate(latest.date):'ще немає'} · опубліковано: ${approvedAuto.length} · на перевірці: ${heldAuto} · відхилено: ${rejectedAuto} · дублікатів: ${duplicateAuto}`;
+      const translatedCount=allRemoteRecords.filter(a=>a.autoPublished===true&&hasUkrainianText(a)).length;
+      const pendingTranslation=allRemoteRecords.filter(a=>a.autoPublished===true&&!hasUkrainianText(a)).length;
+      status.textContent=`RSS-добірка · остання публікація: ${latest?formatDate(latest.date):'ще немає'} · українською: ${translatedCount} · очікують перекладу: ${pendingTranslation} · на редакційній перевірці: ${heldAuto} · відхилено: ${rejectedAuto} · дублікатів: ${duplicateAuto}`;
     }catch(error){
       status.textContent='RSS-бібліотека буде оновлюватися після підключення репозиторію та GitHub Actions.';
     }

@@ -32,6 +32,7 @@ class BuildSiteSeoTests(unittest.TestCase):
             "date": "2026-11-26",
             "autoPublished": True,
             "editorialStatus": "approved",
+            "translationStatus": "machine_translated",
             "category": "Освіта",
             "title": "Штучний інтелект допомагає освіті",
             "summary": "Опис матеріалу для пошукової видачі.",
@@ -49,6 +50,7 @@ class BuildSiteSeoTests(unittest.TestCase):
         self.assertTrue(is_public_article(self.sample()))
         self.assertFalse(is_public_article(self.sample(editorialStatus="needs_review")))
         self.assertFalse(is_public_article(self.sample(editorialStatus="rejected")))
+        self.assertFalse(is_public_article(self.sample(translationStatus=None)))
         self.assertTrue(is_public_article(self.sample(autoPublished=False, editorialStatus="manual")))
 
     def test_public_articles_excludes_hidden_rss_records(self):
@@ -66,6 +68,13 @@ class BuildSiteSeoTests(unittest.TestCase):
         self.assertTrue(slug.endswith("abcdef123456"))
         self.assertRegex(slug, r"^[a-z0-9-]+$")
         self.assertEqual(slug, article_slug(article))
+        translated = self.sample(
+            title="Український заголовок",
+            originalTitle="Original English headline",
+        )
+        self.assertEqual(article_slug(translated), article_slug({
+            **translated, "title": "Original English headline", "originalTitle": ""
+        }))
 
     def test_article_page_has_unique_canonical_and_open_graph(self):
         article = self.sample()
@@ -82,6 +91,18 @@ class BuildSiteSeoTests(unittest.TestCase):
         self.assertNotIn('<script>alert("x")</script>', page)
         self.assertIn("&lt;script&gt;", page)
         self.assertIn("&lt;b&gt;не HTML&lt;/b&gt;", page)
+
+    def test_article_page_shows_original_english_source_for_machine_translation(self):
+        article = self.sample(
+            originalTitle="Original English headline",
+            originalDescription="Original English abstract with details from the publisher.",
+            translationStatus="machine_translated",
+        )
+        page = render_article_page(article)
+        self.assertIn("Переглянути оригінал англійською", page)
+        self.assertIn("Original English headline", page)
+        self.assertIn("Original English abstract", page)
+        self.assertIn("Машинний переклад", page)
 
     def test_article_page_uses_only_https_source_links(self):
         article = self.sample(sources=[

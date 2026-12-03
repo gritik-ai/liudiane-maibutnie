@@ -76,7 +76,7 @@ jobs:
       - name: Підготувати та перевірити модель en→uk
         run: |
           python scripts/setup_translation.py
-          python -c "from translation import load_offline_translator; t=load_offline_translator(); print(t.translate('Research can improve the quality of life.'))"
+          PYTHONPATH=scripts python -c "from translation import load_offline_translator; t=load_offline_translator(); print(t.translate('Research can improve the quality of life.'))"
         env:
           ARGOS_CHUNK_TYPE: NONE
 

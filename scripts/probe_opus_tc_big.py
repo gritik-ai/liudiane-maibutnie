@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 import ctranslate2
@@ -56,7 +57,7 @@ def main() -> None:
         intra_threads=2,
     )
 
-    def translate(text: str, max_length: int) -> str:
+    def translate_chunk(text: str, max_length: int) -> str:
         pieces = [">>ukr<<"] + source_spm.encode(text, out_type=str) + ["</s>"]
         result = translator.translate_batch(
             [pieces],
@@ -65,6 +66,54 @@ def main() -> None:
         )[0]
         return target_spm.decode(result.hypotheses[0]).strip()
 
+    def clean_arxiv_prefix(text: str) -> str:
+        return re.sub(
+            r"^arXiv:\\S+\\s+(?:Announce Type:.*?\\s+)?Abstract:\\s*",
+            "",
+            text.strip(),
+            flags=re.IGNORECASE,
+        ).strip()
+
+    def split_text(text: str, max_chars: int = 520) -> list[str]:
+        # Match the site's sentence-aware chunking so long abstracts are tested fairly.
+        chunks: list[str] = []
+        current = ""
+        for sentence in re.split(r"(?<=[.!?])\\s+", re.sub(r"\\s+", " ", text).strip()):
+            sentence = sentence.strip()
+            if not sentence:
+                continue
+            if len(sentence) > max_chars:
+                words = sentence.split()
+                piece = ""
+                for word in words:
+                    candidate = f"{piece} {word}".strip()
+                    if len(candidate) > max_chars and piece:
+                        if current:
+                            chunks.append(current)
+                            current = ""
+                        chunks.append(piece)
+                        piece = word
+                    else:
+                        piece = candidate
+                if piece:
+                    if current:
+                        chunks.append(current)
+                        current = ""
+                    chunks.append(piece)
+                continue
+            candidate = f"{current} {sentence}".strip()
+            if len(candidate) > max_chars and current:
+                chunks.append(current)
+                current = sentence
+            else:
+                current = candidate
+        if current:
+            chunks.append(current)
+        return chunks
+
+    def translate(text: str, max_length: int) -> str:
+        return " ".join(translate_chunk(part, max_length) for part in split_text(text))
+
     for index, item_id in enumerate(SAMPLE_IDS, start=1):
         item = by_id[item_id]
         original_title = str(item.get("originalTitle") or "")
@@ -72,13 +121,14 @@ def main() -> None:
         if not original_title or not original_description:
             raise SystemExit(f"Missing English source title/description for {item_id}")
 
+        clean_description = clean_arxiv_prefix(original_description)
         opus_title = translate(original_title, 128)
-        opus_description = translate(original_description, 256)
+        opus_description = translate(clean_description, 256)
         print(f"\\n===== SAMPLE {index}: {item_id} =====")
         print(f"SOURCE TITLE: {original_title}")
         print(f"ARGOS TITLE:  {item.get('title', '')}")
         print(f"OPUS TITLE:   {opus_title}")
-        print(f"SOURCE TEXT:  {original_description}")
+        print(f"SOURCE TEXT:  {clean_description}")
         print(f"ARGOS TEXT:   {item.get('summary', '')}")
         print(f"OPUS TEXT:    {opus_description}")
 

@@ -107,14 +107,14 @@
   }
   function dateKey(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
   function fmtDate(value){const d=parseDate(value);return d?new Intl.DateTimeFormat('uk-UA',{day:'numeric',month:'short',year:'numeric'}).format(d):'Дата невідома';}
-  function isPublic(a){return !!a && typeof a.title==='string' && typeof a.body==='string' && (!a.autoPublished || a.editorialStatus==='approved');}
+  function isPublic(a){return !!a && typeof a.title==='string' && typeof a.body==='string' && (!a.autoPublished || (a.editorialStatus==='approved' && ['machine_translated','source_ukrainian','human_reviewed'].includes(a.translationStatus)));}
   function categoryOf(a){const c=safeText(a.category).trim();return c||'Без категорії';}
   function sourcesOf(a){return Array.isArray(a.sources)?a.sources.filter(s=>s&&typeof s.url==='string'):[];}
   function hostOf(url){try{const u=new URL(url);return u.protocol==='https:'?u.hostname.replace(/^www\./,''):'';}catch{return '';}}
   function canonicalDomain(url){const host=hostOf(url);if(!host)return '';if(host==='arxiv.org'||host.endsWith('.arxiv.org'))return 'arxiv.org';for(const root of ['mit.edu','unesco.org','who.int','nasa.gov','noaa.gov'])if(host===root||host.endsWith('.'+root))return root;const parts=host.split('.');return parts.length>1?parts.slice(-2).join('.'):host;}
   function setCount(id,n){$(id).textContent=Number(n).toLocaleString('uk-UA');}
   function countBy(items,keyFn){const map=new Map();for(const item of items){const key=keyFn(item);map.set(key,(map.get(key)||0)+1);}return map;}
-  function publicPendingCount(){return raw.filter(a=>a&&a.autoPublished===true&&(a.editorialStatus||'needs_review')==='needs_review').length;}
+  function publicPendingCount(){return raw.filter(a=>a&&a.autoPublished===true&&((a.editorialStatus||'needs_review')==='needs_review'||!['machine_translated','source_ukrainian','human_reviewed'].includes(a.translationStatus))).length;}
   function renderStats(){
     const today=new Date();const cutoff=new Date(today.getFullYear(),today.getMonth(),today.getDate()-29);
     const recent=published.filter(a=>{const d=parseDate(a.date||a.sourceDate);return d&&d>=cutoff&&d<=new Date(today.getFullYear(),today.getMonth(),today.getDate()+1);}).length;
@@ -122,7 +122,8 @@
     const statsDomains=sourceStats&&Array.isArray(sourceStats.libraryByDomain)?sourceStats.libraryByDomain.length:publishers.size;
     setCount('publishedCount',published.length);setCount('recentCount',recent);setCount('categoryCount',cats.size);setCount('reviewCount',publicPendingCount());
     $('updatedAt').textContent='Дані оновлено: '+new Intl.DateTimeFormat('uk-UA',{dateStyle:'medium',timeStyle:'short'}).format(new Date());
-    $('dataStatus').textContent=`Завантажено ${published.length.toLocaleString('uk-UA')} публічних матеріалів · ${statsDomains.toLocaleString('uk-UA')} доменів першоджерел · очікують перевірки: ${publicPendingCount().toLocaleString('uk-UA')}`;
+    const localized=raw.filter(a=>a&&a.autoPublished===true&&['machine_translated','source_ukrainian','human_reviewed'].includes(a.translationStatus)).length;
+    $('dataStatus').textContent=`Завантажено ${published.length.toLocaleString('uk-UA')} публічних матеріалів · український текст RSS: ${localized.toLocaleString('uk-UA')} · ${statsDomains.toLocaleString('uk-UA')} доменів першоджерел · очікують перекладу/перевірки: ${publicPendingCount().toLocaleString('uk-UA')}`;
   }
   function renderTrend(){
     const root=$('trendChart');root.replaceChildren();const today=new Date();today.setHours(0,0,0,0);

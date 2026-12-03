@@ -201,7 +201,13 @@ def localize_rss_article(article: dict[str, object], translator: Translator) -> 
     article["translatedDescription"] = translated_description
     article["title"] = translated_title
     article["summary"] = _shorten(translated_description)
-    article["body"] = "\n\n".join(body_parts)
+    # A human-written body is never replaced by machine-generated copy.
+    human_body_locked = (
+        article.get("editorialDecisionSource") == "human"
+        and bool(article.get("editorialReviewedAt"))
+    )
+    if not human_body_locked:
+        article["body"] = "\n\n".join(body_parts)
     article["translationStatus"] = "machine_translated"
     article["translationEngine"] = "Argos Translate · offline en→uk"
     article["translationReviewed"] = False

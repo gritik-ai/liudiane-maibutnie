@@ -1,79 +1,5 @@
 [
   {
-    "id": "rss-2026-12-03-2f6539e997ca",
-    "date": "2026-12-03",
-    "autoPublished": true,
-    "sourceType": "rss",
-    "feedName": "UN News — Гуманітарна допомога",
-    "feedId": "un-humanitarian",
-    "sourceDomain": "un.org",
-    "filterVersion": "2.8",
-    "editorialStatus": "approved",
-    "editorialDecisionSource": "automatic",
-    "editorialLabel": "Перспективний розвиток",
-    "feedKind": "institutional",
-    "sourceDescription": "The top United Nations official in Sudan urged warring parties to protect aid workers after a drone hit a humanitarian guesthouse in Nyala on Wednesday night.",
-    "selectionReason": "напрям: Мир і безпека; ознаки користі: protect",
-    "evidenceLevel": "перспективне дослідження; практичний ефект ще потрібно перевірити",
-    "category": "Мир і безпека",
-    "title": "Юнайтед засуджує безпілотний удар на гуманітарному хаті в Судані",
-    "summary": "У середу ввечері у місті Няла відбудеться прем'єр-міністрів ООН з питань захисту допомоги.",
-    "body": "Про що повідомляє першоджерело:\nУ середу ввечері у місті Няла відбудеться прем'єр-міністрів ООН з питань захисту допомоги.\n\nПрактичний контекст:\nУ темах безпеки особливо важливі перевірені дані, захист цивільних, законність і оцінка можливих побічних наслідків. Технологія не замінює відповідальних фахівців та офіційні процедури.\n\nЯк оцінювати результат:\nМатеріал вказує на перспективний напрям. Поки немає достатніх підстав стверджувати, що описане рішення вже довело практичну користь у реальних умовах.\n\nОбмеження та статус перевірки:\nЦе автоматичний переклад опису з RSS та редакційний контекст за тематикою. Повний текст дослідження, методологію й усі наведені результати окремо не перевірено. Не сприймайте цей матеріал як доказ ефективності або готову професійну рекомендацію.\n\nМова першоджерела: англійська. Український текст підготовлено локальною моделлю машинного перекладу; редактор-людина ще не перевірив переклад.",
-    "sourceDate": "2026-12-03",
-    "sources": [
-      {
-        "title": "UN condemns drone strike on humanitarian guesthouse in Sudan",
-        "publisher": "United Nations News",
-        "url": "https://news.un.org/feed/view/en/story/2026/12/1168923",
-        "publishedDate": "2026-12-03"
-      }
-    ],
-    "originalTitle": "UN condemns drone strike on humanitarian guesthouse in Sudan",
-    "originalDescription": "The top United Nations official in Sudan urged warring parties to protect aid workers after a drone hit a humanitarian guesthouse in Nyala on Wednesday night.",
-    "translatedDescription": "У середу ввечері у місті Няла відбудеться прем'єр-міністрів ООН з питань захисту допомоги.",
-    "translationStatus": "machine_translated",
-    "translationEngine": "Argos Translate · offline en→uk",
-    "translationReviewed": false,
-    "translationGeneratedAt": "2026-12-04T07:53:33.755435+00:00"
-  },
-  {
-    "id": "rss-2026-10-15-2bc755086012",
-    "date": "2026-10-15",
-    "autoPublished": true,
-    "sourceType": "rss",
-    "feedName": "MIT News — Клімат і сталість",
-    "feedId": "mit-climate",
-    "sourceDomain": "mit.edu",
-    "filterVersion": "2.8",
-    "editorialStatus": "approved",
-    "editorialDecisionSource": "automatic",
-    "editorialLabel": "Перспективний розвиток",
-    "feedKind": "domain_topic",
-    "sourceDescription": "MIT's Center for Transportation and Logistics finds sustainability commitments are strong, but governance gaps and external disruptions prevent execution.",
-    "selectionReason": "напрям: Економіка та добробут; ознаки користі: prevent",
-    "evidenceLevel": "перспективне дослідження; практичний ефект ще потрібно перевірити",
-    "category": "Економіка та добробут",
-    "title": "Державний звіт з питань безпечності поставок знаходить корпоративне зобов'язання при рекордному високій, але уряд відкладає за",
-    "summary": "Центр транспорту та логістики MIT знаходить прихильники стійкості, але зазори управління та зовнішні збої",
-    "body": "Про що повідомляє першоджерело:\nЦентр транспорту та логістики MIT знаходить прихильники стійкості, але зазори управління та зовнішні збої\n\nПрактичний контекст:\nЕкономічну користь слід оцінювати не лише за продуктивністю чи скороченням витрат, а й за впливом на зайнятість, доходи, доступність послуг та якість життя.\n\nЯк оцінювати результат:\nМатеріал вказує на перспективний напрям. Поки немає достатніх підстав стверджувати, що описане рішення вже довело практичну користь у реальних умовах.\n\nОбмеження та статус перевірки:\nЦе автоматичний переклад опису з RSS та редакційний контекст за тематикою. Повний текст дослідження, методологію й усі наведені результати окремо не перевірено. Не сприймайте цей матеріал як доказ ефективності або готову професійну рекомендацію.\n\nМова першоджерела: англійська. Український текст підготовлено локальною моделлю машинного перекладу; редактор-людина ще не перевірив переклад.",
-    "sourceDate": "2026-10-15",
-    "sources": [
-      {
-        "title": "State of Supply Chain Sustainability Report finds corporate commitment at record high, but governance lags behind",
-        "publisher": "MIT News",
-        "url": "https://news.mit.edu/2026/state-of-supply-chain-sustainability-report-1015",
-        "publishedDate": "2026-10-15"
-      }
-    ],
-    "originalTitle": "State of Supply Chain Sustainability Report finds corporate commitment at record high, but governance lags behind",
-    "originalDescription": "MIT's Center for Transportation and Logistics finds sustainability commitments are strong, but governance gaps and external disruptions prevent execution.",
-    "translatedDescription": "Центр транспорту та логістики MIT знаходить прихильники стійкості, але зазори управління та зовнішні збої",
-    "translationStatus": "machine_translated",
-    "translationEngine": "Argos Translate · offline en→uk",
-    "translationReviewed": false,
-    "translationGeneratedAt": "2026-12-04T07:53:34.271131+00:00"
-  },
-  {
     "id": "editorial-ukraine-rebuild-20261126",
     "date": "2026-11-26",
     "autoPublished": false,
@@ -260,6 +186,80 @@
         "url": "https://internationalaisafetyreport.org/publication/2026-report-executive-summary"
       }
     ]
+  },
+  {
+    "id": "rss-2026-12-03-2f6539e997ca",
+    "date": "2026-12-03",
+    "autoPublished": true,
+    "sourceType": "rss",
+    "feedName": "UN News — Гуманітарна допомога",
+    "feedId": "un-humanitarian",
+    "sourceDomain": "un.org",
+    "filterVersion": "2.8",
+    "editorialStatus": "approved",
+    "editorialDecisionSource": "automatic",
+    "editorialLabel": "Перспективний розвиток",
+    "feedKind": "institutional",
+    "sourceDescription": "The top United Nations official in Sudan urged warring parties to protect aid workers after a drone hit a humanitarian guesthouse in Nyala on Wednesday night.",
+    "selectionReason": "напрям: Мир і безпека; ознаки користі: protect",
+    "evidenceLevel": "перспективне дослідження; практичний ефект ще потрібно перевірити",
+    "category": "Мир і безпека",
+    "title": "Юнайтед засуджує безпілотний удар на гуманітарному хаті в Судані",
+    "summary": "У середу ввечері у місті Няла відбудеться прем'єр-міністрів ООН з питань захисту допомоги.",
+    "body": "Про що повідомляє першоджерело:\nУ середу ввечері у місті Няла відбудеться прем'єр-міністрів ООН з питань захисту допомоги.\n\nПрактичний контекст:\nУ темах безпеки особливо важливі перевірені дані, захист цивільних, законність і оцінка можливих побічних наслідків. Технологія не замінює відповідальних фахівців та офіційні процедури.\n\nЯк оцінювати результат:\nМатеріал вказує на перспективний напрям. Поки немає достатніх підстав стверджувати, що описане рішення вже довело практичну користь у реальних умовах.\n\nОбмеження та статус перевірки:\nЦе автоматичний переклад опису з RSS та редакційний контекст за тематикою. Повний текст дослідження, методологію й усі наведені результати окремо не перевірено. Не сприймайте цей матеріал як доказ ефективності або готову професійну рекомендацію.\n\nМова першоджерела: англійська. Український текст підготовлено локальною моделлю машинного перекладу; редактор-людина ще не перевірив переклад.",
+    "sourceDate": "2026-12-03",
+    "sources": [
+      {
+        "title": "UN condemns drone strike on humanitarian guesthouse in Sudan",
+        "publisher": "United Nations News",
+        "url": "https://news.un.org/feed/view/en/story/2026/12/1168923",
+        "publishedDate": "2026-12-03"
+      }
+    ],
+    "originalTitle": "UN condemns drone strike on humanitarian guesthouse in Sudan",
+    "originalDescription": "The top United Nations official in Sudan urged warring parties to protect aid workers after a drone hit a humanitarian guesthouse in Nyala on Wednesday night.",
+    "translatedDescription": "У середу ввечері у місті Няла відбудеться прем'єр-міністрів ООН з питань захисту допомоги.",
+    "translationStatus": "machine_translated",
+    "translationEngine": "Argos Translate · offline en→uk",
+    "translationReviewed": false,
+    "translationGeneratedAt": "2026-12-04T07:53:33.755435+00:00"
+  },
+  {
+    "id": "rss-2026-10-15-2bc755086012",
+    "date": "2026-10-15",
+    "autoPublished": true,
+    "sourceType": "rss",
+    "feedName": "MIT News — Клімат і сталість",
+    "feedId": "mit-climate",
+    "sourceDomain": "mit.edu",
+    "filterVersion": "2.8",
+    "editorialStatus": "approved",
+    "editorialDecisionSource": "automatic",
+    "editorialLabel": "Перспективний розвиток",
+    "feedKind": "domain_topic",
+    "sourceDescription": "MIT's Center for Transportation and Logistics finds sustainability commitments are strong, but governance gaps and external disruptions prevent execution.",
+    "selectionReason": "напрям: Економіка та добробут; ознаки користі: prevent",
+    "evidenceLevel": "перспективне дослідження; практичний ефект ще потрібно перевірити",
+    "category": "Економіка та добробут",
+    "title": "Державний звіт з питань безпечності поставок знаходить корпоративне зобов'язання при рекордному високій, але уряд відкладає за",
+    "summary": "Центр транспорту та логістики MIT знаходить прихильники стійкості, але зазори управління та зовнішні збої",
+    "body": "Про що повідомляє першоджерело:\nЦентр транспорту та логістики MIT знаходить прихильники стійкості, але зазори управління та зовнішні збої\n\nПрактичний контекст:\nЕкономічну користь слід оцінювати не лише за продуктивністю чи скороченням витрат, а й за впливом на зайнятість, доходи, доступність послуг та якість життя.\n\nЯк оцінювати результат:\nМатеріал вказує на перспективний напрям. Поки немає достатніх підстав стверджувати, що описане рішення вже довело практичну користь у реальних умовах.\n\nОбмеження та статус перевірки:\nЦе автоматичний переклад опису з RSS та редакційний контекст за тематикою. Повний текст дослідження, методологію й усі наведені результати окремо не перевірено. Не сприймайте цей матеріал як доказ ефективності або готову професійну рекомендацію.\n\nМова першоджерела: англійська. Український текст підготовлено локальною моделлю машинного перекладу; редактор-людина ще не перевірив переклад.",
+    "sourceDate": "2026-10-15",
+    "sources": [
+      {
+        "title": "State of Supply Chain Sustainability Report finds corporate commitment at record high, but governance lags behind",
+        "publisher": "MIT News",
+        "url": "https://news.mit.edu/2026/state-of-supply-chain-sustainability-report-1015",
+        "publishedDate": "2026-10-15"
+      }
+    ],
+    "originalTitle": "State of Supply Chain Sustainability Report finds corporate commitment at record high, but governance lags behind",
+    "originalDescription": "MIT's Center for Transportation and Logistics finds sustainability commitments are strong, but governance gaps and external disruptions prevent execution.",
+    "translatedDescription": "Центр транспорту та логістики MIT знаходить прихильники стійкості, але зазори управління та зовнішні збої",
+    "translationStatus": "machine_translated",
+    "translationEngine": "Argos Translate · offline en→uk",
+    "translationReviewed": false,
+    "translationGeneratedAt": "2026-12-04T07:53:34.271131+00:00"
   },
   {
     "id": "rss-2026-12-02-9e3dd3a9a487",

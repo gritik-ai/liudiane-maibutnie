@@ -68,6 +68,17 @@ def safe_date(value: Any) -> str:
     return match.group(1) if match else ""
 
 
+def article_lastmod(article: dict[str, Any]) -> str:
+    """Return the latest known significant content date for this article page."""
+    dates = (
+        safe_date(article.get("date")),
+        safe_date(article.get("sourceDate")),
+        safe_date(article.get("translationGeneratedAt")),
+        safe_date(article.get("editorialReviewedAt")),
+    )
+    return max((value for value in dates if value), default="")
+
+
 def is_public_article(article: dict[str, Any]) -> bool:
     """Only expose RSS records after an approved topic decision and Ukrainian localization."""
     if not article.get("autoPublished"):
@@ -411,7 +422,7 @@ def render_sitemap(records: list[dict[str, Any]]) -> str:
     for page in range(2, page_count + 1):
         urls.append((SITE_URL + f"/articles/page/{page}/", max((safe_date(a.get("date")) for a in articles), default="")))
     for article in articles:
-        modified = safe_date(article.get("editorialReviewedAt")) or safe_date(article.get("date") or article.get("sourceDate"))
+        modified = article_lastmod(article)
         urls.append((article_url(article), modified))
     seen: set[str] = set()
     entries = []

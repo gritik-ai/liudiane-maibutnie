@@ -129,6 +129,29 @@ class BuildSiteSeoTests(unittest.TestCase):
         self.assertNotIn(article_url(rows[1]), urls)
         self.assertEqual(len(urls), len(set(urls)))
 
+    def test_sitemap_lastmod_tracks_significant_article_updates(self):
+        translated = self.sample(
+            id="translated-older-article",
+            date="2026-11-26",
+            sourceDate="2026-11-25",
+            translationGeneratedAt="2026-12-03T10:08:32+00:00",
+        )
+        reviewed = self.sample(
+            id="human-reviewed-article",
+            date="2026-12-01",
+            editorialReviewedAt="2026-12-05T11:00:00+00:00",
+            translationGeneratedAt="2026-12-03T10:08:32+00:00",
+        )
+        root = ET.fromstring(render_sitemap([translated, reviewed]))
+        ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+        lastmods = {
+            node.find("sm:loc", ns).text: node.find("sm:lastmod", ns).text
+            for node in root.findall("sm:url", ns)
+            if node.find("sm:lastmod", ns) is not None
+        }
+        self.assertEqual(lastmods[article_url(translated)], "2026-12-03")
+        self.assertEqual(lastmods[article_url(reviewed)], "2026-12-05")
+
     def test_robots_points_to_absolute_sitemap(self):
         robots = render_robots()
         self.assertIn("User-agent: *", robots)

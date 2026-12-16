@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
   "filterVersion": "2.8",
-  "generatedAt": "2026-12-15T08:26:59.465175+00:00",
+  "generatedAt": "2026-12-16T07:28:07.196457+00:00",
   "totals": {
-    "successfulFeeds": 21,
+    "successfulFeeds": 22,
     "totalFeeds": 27,
-    "itemsFetched": 1249,
-    "acceptedCandidates": 1,
-    "added": 1,
-    "rejected": 310,
-    "duplicates": 47,
-    "tooOld": 561,
-    "shortDescriptions": 88,
+    "itemsFetched": 1284,
+    "acceptedCandidates": 2,
+    "added": 2,
+    "rejected": 314,
+    "duplicates": 37,
+    "tooOld": 582,
+    "shortDescriptions": 86,
     "deferredByDiversityCap": 0,
-    "translated": 1
+    "translated": 2
   },
   "feedRuns": [
     {
@@ -26,13 +26,13 @@
       "itemsFetched": 50,
       "acceptedCandidates": 0,
       "added": 0,
-      "rejected": 48,
+      "rejected": 47,
       "duplicates": 0,
-      "tooOld": 2,
+      "tooOld": 3,
       "shortDescriptions": 0,
       "deferredByDiversityCap": 0,
       "rejectionReasons": {
-        "немає чіткого зв'язку зі штучним інтелектом для спеціалізованої AI-стрічки": 43,
+        "немає чіткого зв'язку зі штучним інтелектом для спеціалізованої AI-стрічки": 42,
         "визначено напрям «Економіка та добробут», але немає достатніх ознак застосування, оцінювання або суспільної користі": 1,
         "не виявлено достатньо чіткого напряму користі для людей": 3,
         "визначено напрям «Медицина», але немає достатніх ознак застосування, оцінювання або суспільної користі": 1
@@ -73,14 +73,14 @@
       "itemsFetched": 29,
       "acceptedCandidates": 0,
       "added": 0,
-      "rejected": 18,
-      "duplicates": 7,
-      "tooOld": 4,
+      "rejected": 19,
+      "duplicates": 5,
+      "tooOld": 5,
       "shortDescriptions": 0,
       "deferredByDiversityCap": 0,
       "rejectionReasons": {
+        "не виявлено достатньо чіткого напряму користі для людей": 10,
         "визначено напрям «Державне управління», але немає достатніх ознак застосування, оцінювання або суспільної користі": 1,
-        "не виявлено достатньо чіткого напряму користі для людей": 9,
         "неоднозначна тематика: Екологія / Економіка та добробут; потрібна редакційна перевірка": 1,
         "визначено напрям «Екологія», але немає достатніх ознак застосування, оцінювання або суспільної користі": 5,
         "визначено напрям «Економіка та добробут», але немає достатніх ознак застосування, оцінювання або суспільної користі": 1,
@@ -218,10 +218,10 @@
       "shortDescriptions": 0,
       "deferredByDiversityCap": 0,
       "rejectionReasons": {
-        "визначено напрям «Освіта», але немає достатніх ознак застосування, оцінювання або суспільної користі": 4,
-        "не виявлено достатньо чіткого напряму користі для людей": 4,
-        "недостатньо чіткий зв'язок із напрямом «Наука і технології»": 1,
-        "визначено напрям «Наука і технології», але немає достатніх ознак застосування, оцінювання або суспільної користі": 1
+        "визначено напрям «Освіта», але немає достатніх ознак застосування, оцінювання або суспільної користі": 2,
+        "не виявлено достатньо чіткого напряму користі для людей": 5,
+        "визначено напрям «Наука і технології», але немає достатніх ознак застосування, оцінювання або суспільної користі": 2,
+        "недостатньо чіткий зв'язок із напрямом «Наука і технології»": 1
       },
       "error": ""
     },
@@ -233,15 +233,15 @@
       "url": "https://www.noaa.gov/rss.xml",
       "status": "ok",
       "itemsFetched": 10,
-      "acceptedCandidates": 0,
-      "added": 0,
-      "rejected": 10,
+      "acceptedCandidates": 1,
+      "added": 1,
+      "rejected": 9,
       "duplicates": 0,
       "tooOld": 0,
       "shortDescriptions": 0,
       "deferredByDiversityCap": 0,
       "rejectionReasons": {
-        "не виявлено достатньо чіткого напряму користі для людей": 8,
+        "не виявлено достатньо чіткого напряму користі для людей": 7,
         "неоднозначна тематика: Мир і безпека / Наука і технології; потрібна редакційна перевірка": 2
       },
       "error": ""
@@ -313,17 +313,27 @@
       "publisher": "United Nations News",
       "domain": "un.org",
       "url": "https://news.un.org/feed/subscribe/en/news/topic/human-rights/feed/rss.xml",
-      "status": "error",
-      "itemsFetched": 0,
+      "status": "ok",
+      "itemsFetched": 30,
       "acceptedCandidates": 0,
       "added": 0,
-      "rejected": 0,
+      "rejected": 30,
       "duplicates": 0,
       "tooOld": 0,
       "shortDescriptions": 0,
       "deferredByDiversityCap": 0,
-      "rejectionReasons": {},
-      "error": "not well-formed (invalid token): line 1, column 0"
+      "rejectionReasons": {
+        "відсів: військове застосування або озброєння": 2,
+        "не виявлено достатньо чіткого напряму користі для людей": 14,
+        "визначено напрям «Медицина», але немає достатніх ознак застосування, оцінювання або суспільної користі": 1,
+        "визначено напрям «Права людини», але немає достатніх ознак застосування, оцінювання або суспільної користі": 4,
+        "неоднозначна тематика: Освіта / Мир і безпека; потрібна редакційна перевірка": 1,
+        "недостатньо чіткий зв'язок із напрямом «Права людини»": 5,
+        "неоднозначна тематика: Права людини / Мир і безпека; потрібна редакційна перевірка": 1,
+        "недостатньо чіткий зв'язок із напрямом «Медицина»": 1,
+        "визначено напрям «Державне управління», але немає достатніх ознак застосування, оцінювання або суспільної користі": 1
+      },
+      "error": ""
     },
     {
       "id": "un-education",
@@ -331,6 +341,29 @@
       "publisher": "United Nations News",
       "domain": "un.org",
       "url": "https://news.un.org/feed/subscribe/en/news/topic/culture-and-education/feed/rss.xml",
+      "status": "ok",
+      "itemsFetched": 30,
+      "acceptedCandidates": 0,
+      "added": 0,
+      "rejected": 11,
+      "duplicates": 0,
+      "tooOld": 19,
+      "shortDescriptions": 0,
+      "deferredByDiversityCap": 0,
+      "rejectionReasons": {
+        "не виявлено достатньо чіткого напряму користі для людей": 5,
+        "визначено напрям «Освіта», але немає достатніх ознак застосування, оцінювання або суспільної користі": 3,
+        "визначено напрям «Екологія», але немає достатніх ознак застосування, оцінювання або суспільної користі": 1,
+        "відсів: військове застосування або озброєння": 2
+      },
+      "error": ""
+    },
+    {
+      "id": "un-humanitarian",
+      "name": "UN News — Гуманітарна допомога",
+      "publisher": "United Nations News",
+      "domain": "un.org",
+      "url": "https://news.un.org/feed/subscribe/en/news/topic/humanitarian-aid/feed/rss.xml",
       "status": "error",
       "itemsFetched": 0,
       "acceptedCandidates": 0,
@@ -342,32 +375,6 @@
       "deferredByDiversityCap": 0,
       "rejectionReasons": {},
       "error": "not well-formed (invalid token): line 1, column 0"
-    },
-    {
-      "id": "un-humanitarian",
-      "name": "UN News — Гуманітарна допомога",
-      "publisher": "United Nations News",
-      "domain": "un.org",
-      "url": "https://news.un.org/feed/subscribe/en/news/topic/humanitarian-aid/feed/rss.xml",
-      "status": "ok",
-      "itemsFetched": 30,
-      "acceptedCandidates": 0,
-      "added": 0,
-      "rejected": 27,
-      "duplicates": 3,
-      "tooOld": 0,
-      "shortDescriptions": 0,
-      "deferredByDiversityCap": 0,
-      "rejectionReasons": {
-        "визначено напрям «Медицина», але немає достатніх ознак застосування, оцінювання або суспільної користі": 3,
-        "не виявлено достатньо чіткого напряму користі для людей": 15,
-        "відсів: військове застосування або озброєння": 1,
-        "визначено напрям «Права людини», але немає достатніх ознак застосування, оцінювання або суспільної користі": 2,
-        "визначено напрям «Мир і безпека», але немає достатніх ознак застосування, оцінювання або суспільної користі": 4,
-        "визначено напрям «Освіта», але немає достатніх ознак застосування, оцінювання або суспільної користі": 1,
-        "недостатньо чіткий зв'язок із напрямом «Медицина»": 1
-      },
-      "error": ""
     },
     {
       "id": "un-peace-security",
@@ -395,16 +402,16 @@
       "url": "https://www.ecdc.europa.eu/en/taxonomy/term/1307/feed",
       "status": "ok",
       "itemsFetched": 10,
-      "acceptedCandidates": 1,
-      "added": 1,
-      "rejected": 7,
+      "acceptedCandidates": 0,
+      "added": 0,
+      "rejected": 8,
       "duplicates": 2,
       "tooOld": 0,
       "shortDescriptions": 0,
       "deferredByDiversityCap": 0,
       "rejectionReasons": {
-        "визначено напрям «Медицина», але немає достатніх ознак застосування, оцінювання або суспільної користі": 5,
-        "не виявлено достатньо чіткого напряму користі для людей": 2
+        "не виявлено достатньо чіткого напряму користі для людей": 3,
+        "визначено напрям «Медицина», але немає достатніх ознак застосування, оцінювання або суспільної користі": 5
       },
       "error": ""
     },
@@ -436,16 +443,16 @@
       "domain": "cdc.gov",
       "url": "https://wwwnc.cdc.gov/eid/rss/ahead-of-print.xml",
       "status": "ok",
-      "itemsFetched": 34,
+      "itemsFetched": 39,
       "acceptedCandidates": 0,
       "added": 0,
       "rejected": 0,
       "duplicates": 0,
       "tooOld": 0,
-      "shortDescriptions": 34,
+      "shortDescriptions": 39,
       "deferredByDiversityCap": 0,
       "rejectionReasons": {
-        "короткий або відсутній опис": 34
+        "короткий або відсутній опис": 39
       },
       "error": ""
     },
@@ -483,9 +490,8 @@
       "shortDescriptions": 4,
       "deferredByDiversityCap": 0,
       "rejectionReasons": {
-        "не виявлено достатньо чіткого напряму користі для людей": 44,
-        "короткий або відсутній опис": 4,
-        "недостатньо чіткий зв'язок із напрямом «Наука і технології»": 1
+        "не виявлено достатньо чіткого напряму користі для людей": 45,
+        "короткий або відсутній опис": 4
       },
       "error": ""
     },
@@ -561,21 +567,22 @@
       "url": "https://ec.europa.eu/newsroom/env/feed?item_type_id=1041&lang=en&orderby=item_date",
       "status": "ok",
       "itemsFetched": 100,
-      "acceptedCandidates": 0,
-      "added": 0,
-      "rejected": 54,
-      "duplicates": 11,
+      "acceptedCandidates": 1,
+      "added": 1,
+      "rejected": 44,
+      "duplicates": 6,
       "tooOld": 0,
-      "shortDescriptions": 20,
+      "shortDescriptions": 13,
       "deferredByDiversityCap": 0,
       "rejectionReasons": {
-        "не виявлено достатньо чіткого напряму користі для людей": 31,
-        "визначено напрям «Екологія», але немає достатніх ознак застосування, оцінювання або суспільної користі": 18,
+        "не виявлено достатньо чіткого напряму користі для людей": 32,
+        "неоднозначна тематика: Освіта / Державне управління; потрібна редакційна перевірка": 1,
+        "визначено напрям «Екологія», але немає достатніх ознак застосування, оцінювання або суспільної користі": 7,
         "неоднозначна тематика: Екологія / Економіка та добробут; потрібна редакційна перевірка": 1,
-        "короткий або відсутній опис": 20,
+        "короткий або відсутній опис": 13,
         "визначено напрям «Державне управління», але немає достатніх ознак застосування, оцінювання або суспільної користі": 1,
         "визначено напрям «Економіка та добробут», але немає достатніх ознак застосування, оцінювання або суспільної користі": 1,
-        "недостатньо чіткий зв'язок із напрямом «Екологія»": 2
+        "недостатньо чіткий зв'язок із напрямом «Екологія»": 1
       },
       "error": ""
     }
@@ -590,7 +597,7 @@
     },
     {
       "domain": "europa.eu",
-      "count": 18,
+      "count": 19,
       "publishers": [
         "European Commission — Climate Action",
         "European Commission — Environment"
@@ -658,6 +665,13 @@
       ]
     },
     {
+      "domain": "noaa.gov",
+      "count": 1,
+      "publishers": [
+        "NOAA"
+      ]
+    },
+    {
       "domain": "who.int",
       "count": 1,
       "publishers": [
@@ -665,13 +679,13 @@
       ]
     }
   ],
-  "libraryDomainCount": 11,
+  "libraryDomainCount": 12,
   "library": {
-    "totalRecords": 186,
-    "publicRecords": 176,
+    "totalRecords": 188,
+    "publicRecords": 178,
     "needsReview": 10,
     "manualRecords": 10,
-    "localizedRssRecords": 175,
+    "localizedRssRecords": 177,
     "pendingTranslation": 1
   },
   "methodology": "Кількість доменів обчислюється за першоджерелами схвалених матеріалів. Статистика RSS показує результати останнього запуску, а не доведений суспільний ефект."

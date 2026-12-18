@@ -12,6 +12,7 @@ from build_site import (
     build_outputs,
     is_public_article,
     public_articles,
+    render_body,
     render_article_page,
     render_robots,
     render_sitemap,
@@ -45,6 +46,13 @@ class BuildSiteSeoTests(unittest.TestCase):
         }
         article.update(overrides)
         return article
+
+    def test_render_body_converts_markdown_section_headings_to_semantic_html(self):
+        rendered = render_body("## Розділ\n\nТекст абзацу.\n\n### Підрозділ")
+        self.assertIn("<h2>Розділ</h2>", rendered)
+        self.assertIn("<p>Текст абзацу.</p>", rendered)
+        self.assertIn("<h3>Підрозділ</h3>", rendered)
+        self.assertNotIn("## Розділ", rendered)
 
     def test_public_filter_matches_automatic_publication_policy(self):
         self.assertTrue(is_public_article(self.sample()))

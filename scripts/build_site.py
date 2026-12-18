@@ -152,7 +152,13 @@ def render_body(body: Any) -> str:
     rendered = []
     for paragraph in paragraphs:
         clean = paragraph.strip()
-        if clean:
+        if not clean:
+            continue
+        heading = re.fullmatch(r"(#{2,3})\s+(.+)", clean, re.DOTALL)
+        if heading:
+            level = len(heading.group(1))
+            rendered.append(f"<h{level}>{html.escape(heading.group(2).strip())}</h{level}>")
+        else:
             rendered.append(f"<p>{html.escape(clean).replace(chr(10), '<br>')}</p>")
     return "\n".join(rendered)
 

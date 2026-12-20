@@ -1,42 +1,5 @@
 [
   {
-    "id": "rss-2026-12-18-082318e90960",
-    "date": "2026-12-18",
-    "autoPublished": true,
-    "sourceType": "rss",
-    "feedName": "MIT News — Освіта і навчання",
-    "feedId": "mit-education",
-    "sourceDomain": "mit.edu",
-    "filterVersion": "2.8",
-    "editorialStatus": "approved",
-    "editorialDecisionSource": "automatic",
-    "editorialLabel": "Перспективний розвиток",
-    "feedKind": "domain_topic",
-    "sourceDescription": "Each January during Independent Activities Period, Course 16 alumni return to a remote New Hampshire retreat to support a course that shaped their careers.",
-    "selectionReason": "напрям: Освіта; ознаки користі: support",
-    "evidenceLevel": "перспективне дослідження; практичний ефект ще потрібно перевірити",
-    "category": "Освіта",
-    "title": "MIT AeroAstro випускники інженерного управління проектами",
-    "summary": "Кожен січень під час незалежного періоду діяльності, курс 16 випускників повертається на дистанційний новий Hampshire, щоб підтримати курс, який формує свою кар'єру.",
-    "body": "Про що повідомляє першоджерело:\nКожен січень під час незалежного періоду діяльності, курс 16 випускників повертається на дистанційний новий Hampshire, щоб підтримати курс, який формує свою кар'єру.\n\nПрактичний контекст:\nДля освітніх рішень важливо з'ясувати, чи покращують вони навчальні результати й доступ до знань, а не лише швидкість роботи програми або результати технічного тесту.\n\nЯк оцінювати результат:\nМатеріал вказує на перспективний напрям. Поки немає достатніх підстав стверджувати, що описане рішення вже довело практичну користь у реальних умовах.\n\nОбмеження та статус перевірки:\nЦе автоматичний переклад опису з RSS та редакційний контекст за тематикою. Повний текст дослідження, методологію й усі наведені результати окремо не перевірено. Не сприймайте цей матеріал як доказ ефективності або готову професійну рекомендацію.\n\nМова першоджерела: англійська. Український текст підготовлено локальною моделлю машинного перекладу; редактор-людина ще не перевірив переклад.",
-    "sourceDate": "2026-12-18",
-    "sources": [
-      {
-        "title": "MIT AeroAstro alumni propel engineering leadership students into project management",
-        "publisher": "MIT News",
-        "url": "https://news.mit.edu/2026/aeroastro-alumni-propel-gels-engineering-project-management-1208",
-        "publishedDate": "2026-12-18"
-      }
-    ],
-    "originalTitle": "MIT AeroAstro alumni propel engineering leadership students into project management",
-    "originalDescription": "Each January during Independent Activities Period, Course 16 alumni return to a remote New Hampshire retreat to support a course that shaped their careers.",
-    "translatedDescription": "Кожен січень під час незалежного періоду діяльності, курс 16 випускників повертається на дистанційний новий Hampshire, щоб підтримати курс, який формує свою кар'єру.",
-    "translationStatus": "machine_translated",
-    "translationEngine": "Argos Translate · offline en→uk",
-    "translationReviewed": false,
-    "translationGeneratedAt": "2026-12-19T07:17:54.215099+00:00"
-  },
-  {
     "id": "editorial-ukraine-rebuild-20261126",
     "date": "2026-11-26",
     "autoPublished": false,
@@ -257,6 +220,43 @@
         "url": "https://www.oecd.org/en/topics/ai-principles.html"
       }
     ]
+  },
+  {
+    "id": "rss-2026-12-18-082318e90960",
+    "date": "2026-12-18",
+    "autoPublished": true,
+    "sourceType": "rss",
+    "feedName": "MIT News — Освіта і навчання",
+    "feedId": "mit-education",
+    "sourceDomain": "mit.edu",
+    "filterVersion": "2.8",
+    "editorialStatus": "approved",
+    "editorialDecisionSource": "automatic",
+    "editorialLabel": "Перспективний розвиток",
+    "feedKind": "domain_topic",
+    "sourceDescription": "Each January during Independent Activities Period, Course 16 alumni return to a remote New Hampshire retreat to support a course that shaped their careers.",
+    "selectionReason": "напрям: Освіта; ознаки користі: support",
+    "evidenceLevel": "перспективне дослідження; практичний ефект ще потрібно перевірити",
+    "category": "Освіта",
+    "title": "MIT AeroAstro випускники інженерного управління проектами",
+    "summary": "Кожен січень під час незалежного періоду діяльності, курс 16 випускників повертається на дистанційний новий Hampshire, щоб підтримати курс, який формує свою кар'єру.",
+    "body": "Про що повідомляє першоджерело:\nКожен січень під час незалежного періоду діяльності, курс 16 випускників повертається на дистанційний новий Hampshire, щоб підтримати курс, який формує свою кар'єру.\n\nПрактичний контекст:\nДля освітніх рішень важливо з'ясувати, чи покращують вони навчальні результати й доступ до знань, а не лише швидкість роботи програми або результати технічного тесту.\n\nЯк оцінювати результат:\nМатеріал вказує на перспективний напрям. Поки немає достатніх підстав стверджувати, що описане рішення вже довело практичну користь у реальних умовах.\n\nОбмеження та статус перевірки:\nЦе автоматичний переклад опису з RSS та редакційний контекст за тематикою. Повний текст дослідження, методологію й усі наведені результати окремо не перевірено. Не сприймайте цей матеріал як доказ ефективності або готову професійну рекомендацію.\n\nМова першоджерела: англійська. Український текст підготовлено локальною моделлю машинного перекладу; редактор-людина ще не перевірив переклад.",
+    "sourceDate": "2026-12-18",
+    "sources": [
+      {
+        "title": "MIT AeroAstro alumni propel engineering leadership students into project management",
+        "publisher": "MIT News",
+        "url": "https://news.mit.edu/2026/aeroastro-alumni-propel-gels-engineering-project-management-1208",
+        "publishedDate": "2026-12-18"
+      }
+    ],
+    "originalTitle": "MIT AeroAstro alumni propel engineering leadership students into project management",
+    "originalDescription": "Each January during Independent Activities Period, Course 16 alumni return to a remote New Hampshire retreat to support a course that shaped their careers.",
+    "translatedDescription": "Кожен січень під час незалежного періоду діяльності, курс 16 випускників повертається на дистанційний новий Hampshire, щоб підтримати курс, який формує свою кар'єру.",
+    "translationStatus": "machine_translated",
+    "translationEngine": "Argos Translate · offline en→uk",
+    "translationReviewed": false,
+    "translationGeneratedAt": "2026-12-19T07:17:54.215099+00:00"
   },
   {
     "id": "rss-2026-12-18-11a3f2d0a4d9",

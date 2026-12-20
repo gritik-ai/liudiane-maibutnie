@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
   "filterVersion": "2.8",
-  "generatedAt": "2026-12-19T07:17:54.215366+00:00",
+  "generatedAt": "2026-12-20T07:22:20.230468+00:00",
   "totals": {
     "successfulFeeds": 22,
     "totalFeeds": 27,
-    "itemsFetched": 1256,
-    "acceptedCandidates": 3,
-    "added": 1,
-    "rejected": 308,
-    "duplicates": 42,
-    "tooOld": 556,
+    "itemsFetched": 1286,
+    "acceptedCandidates": 2,
+    "added": 0,
+    "rejected": 317,
+    "duplicates": 44,
+    "tooOld": 576,
     "shortDescriptions": 81,
     "deferredByDiversityCap": 2,
-    "translated": 1
+    "translated": 0
   },
   "feedRuns": [
     {
@@ -117,10 +117,10 @@
       "url": "https://news.mit.edu/rss/topic/education",
       "status": "ok",
       "itemsFetched": 41,
-      "acceptedCandidates": 1,
-      "added": 1,
+      "acceptedCandidates": 0,
+      "added": 0,
       "rejected": 6,
-      "duplicates": 5,
+      "duplicates": 6,
       "tooOld": 29,
       "shortDescriptions": 0,
       "deferredByDiversityCap": 0,
@@ -136,7 +136,7 @@
       "publisher": "arXiv",
       "domain": "arxiv.org",
       "url": "https://export.arxiv.org/rss/cs.AI",
-      "status": "ok",
+      "status": "error",
       "itemsFetched": 0,
       "acceptedCandidates": 0,
       "added": 0,
@@ -146,7 +146,7 @@
       "shortDescriptions": 0,
       "deferredByDiversityCap": 0,
       "rejectionReasons": {},
-      "error": ""
+      "error": "HTTP Error 403: Forbidden"
     },
     {
       "id": "arxiv-ml",
@@ -218,8 +218,8 @@
       "shortDescriptions": 0,
       "deferredByDiversityCap": 0,
       "rejectionReasons": {
-        "визначено напрям «Освіта», але немає достатніх ознак застосування, оцінювання або суспільної користі": 1,
-        "не виявлено достатньо чіткого напряму користі для людей": 4,
+        "визначено напрям «Освіта», але немає достатніх ознак застосування, оцінювання або суспільної користі": 2,
+        "не виявлено достатньо чіткого напряму користі для людей": 3,
         "визначено напрям «Наука і технології», але немає достатніх ознак застосування, оцінювання або суспільної користі": 3,
         "недостатньо чіткий зв'язок із напрямом «Наука і технології»": 1,
         "недостатньо чіткий зв'язок із напрямом «Медицина»": 1
@@ -271,24 +271,17 @@
       "publisher": "United Nations News",
       "domain": "un.org",
       "url": "https://news.un.org/feed/subscribe/en/news/topic/health/feed/rss.xml",
-      "status": "ok",
-      "itemsFetched": 30,
+      "status": "error",
+      "itemsFetched": 0,
       "acceptedCandidates": 0,
       "added": 0,
-      "rejected": 28,
-      "duplicates": 2,
+      "rejected": 0,
+      "duplicates": 0,
       "tooOld": 0,
       "shortDescriptions": 0,
       "deferredByDiversityCap": 0,
-      "rejectionReasons": {
-        "не виявлено достатньо чіткого напряму користі для людей": 16,
-        "визначено напрям «Медицина», але немає достатніх ознак застосування, оцінювання або суспільної користі": 7,
-        "визначено напрям «Мир і безпека», але немає достатніх ознак застосування, оцінювання або суспільної користі": 2,
-        "недостатньо чіткий зв'язок із напрямом «Медицина»": 1,
-        "відсів: військове застосування або озброєння": 1,
-        "неоднозначна тематика: Медицина / Права людини; потрібна редакційна перевірка": 1
-      },
-      "error": ""
+      "rejectionReasons": {},
+      "error": "not well-formed (invalid token): line 1, column 0"
     },
     {
       "id": "un-climate",
@@ -314,17 +307,29 @@
       "publisher": "United Nations News",
       "domain": "un.org",
       "url": "https://news.un.org/feed/subscribe/en/news/topic/human-rights/feed/rss.xml",
-      "status": "error",
-      "itemsFetched": 0,
+      "status": "ok",
+      "itemsFetched": 30,
       "acceptedCandidates": 0,
       "added": 0,
-      "rejected": 0,
+      "rejected": 30,
       "duplicates": 0,
       "tooOld": 0,
       "shortDescriptions": 0,
       "deferredByDiversityCap": 0,
-      "rejectionReasons": {},
-      "error": "not well-formed (invalid token): line 1, column 0"
+      "rejectionReasons": {
+        "визначено напрям «Мир і безпека», але немає достатніх ознак застосування, оцінювання або суспільної користі": 1,
+        "неоднозначна тематика: Права людини / Державне управління; потрібна редакційна перевірка": 1,
+        "відсів: військове застосування або озброєння": 2,
+        "не виявлено достатньо чіткого напряму користі для людей": 14,
+        "визначено напрям «Медицина», але немає достатніх ознак застосування, оцінювання або суспільної користі": 1,
+        "визначено напрям «Права людини», але немає достатніх ознак застосування, оцінювання або суспільної користі": 4,
+        "неоднозначна тематика: Освіта / Мир і безпека; потрібна редакційна перевірка": 1,
+        "недостатньо чіткий зв'язок із напрямом «Права людини»": 3,
+        "неоднозначна тематика: Права людини / Мир і безпека; потрібна редакційна перевірка": 1,
+        "недостатньо чіткий зв'язок із напрямом «Медицина»": 1,
+        "визначено напрям «Державне управління», але немає достатніх ознак застосування, оцінювання або суспільної користі": 1
+      },
+      "error": ""
     },
     {
       "id": "un-education",
@@ -332,17 +337,22 @@
       "publisher": "United Nations News",
       "domain": "un.org",
       "url": "https://news.un.org/feed/subscribe/en/news/topic/culture-and-education/feed/rss.xml",
-      "status": "error",
-      "itemsFetched": 0,
+      "status": "ok",
+      "itemsFetched": 30,
       "acceptedCandidates": 0,
       "added": 0,
-      "rejected": 0,
+      "rejected": 10,
       "duplicates": 0,
-      "tooOld": 0,
+      "tooOld": 20,
       "shortDescriptions": 0,
       "deferredByDiversityCap": 0,
-      "rejectionReasons": {},
-      "error": "not well-formed (invalid token): line 1, column 0"
+      "rejectionReasons": {
+        "не виявлено достатньо чіткого напряму користі для людей": 4,
+        "визначено напрям «Освіта», але немає достатніх ознак застосування, оцінювання або суспільної користі": 3,
+        "визначено напрям «Екологія», але немає достатніх ознак застосування, оцінювання або суспільної користі": 1,
+        "відсів: військове застосування або озброєння": 2
+      },
+      "error": ""
     },
     {
       "id": "un-humanitarian",
@@ -372,19 +382,16 @@
       "itemsFetched": 30,
       "acceptedCandidates": 0,
       "added": 0,
-      "rejected": 28,
-      "duplicates": 2,
+      "rejected": 25,
+      "duplicates": 5,
       "tooOld": 0,
       "shortDescriptions": 0,
       "deferredByDiversityCap": 0,
       "rejectionReasons": {
-        "не виявлено достатньо чіткого напряму користі для людей": 17,
+        "не виявлено достатньо чіткого напряму користі для людей": 18,
         "визначено напрям «Мир і безпека», але немає достатніх ознак застосування, оцінювання або суспільної користі": 3,
-        "відсів: військове застосування або озброєння": 3,
+        "відсів: військове застосування або озброєння": 2,
         "визначено напрям «Державне управління», але немає достатніх ознак застосування, оцінювання або суспільної користі": 1,
-        "визначено напрям «Медицина», але немає достатніх ознак застосування, оцінювання або суспільної користі": 1,
-        "визначено напрям «Права людини», але немає достатніх ознак застосування, оцінювання або суспільної користі": 1,
-        "неоднозначна тематика: Освіта / Мир і безпека; потрібна редакційна перевірка": 1,
         "недостатньо чіткий зв'язок із напрямом «Мир і безпека»": 1
       },
       "error": ""

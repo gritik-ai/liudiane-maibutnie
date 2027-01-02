@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
   "filterVersion": "2.8",
-  "generatedAt": "2027-01-01T15:11:56.858292+00:00",
+  "generatedAt": "2027-01-02T13:56:14.138144+00:00",
   "totals": {
     "successfulFeeds": 24,
     "totalFeeds": 27,
-    "itemsFetched": 1249,
-    "acceptedCandidates": 8,
+    "itemsFetched": 1583,
+    "acceptedCandidates": 19,
     "added": 0,
-    "rejected": 306,
-    "duplicates": 56,
-    "tooOld": 572,
-    "shortDescriptions": 41,
-    "deferredByDiversityCap": 8,
+    "rejected": 622,
+    "duplicates": 41,
+    "tooOld": 595,
+    "shortDescriptions": 40,
+    "deferredByDiversityCap": 19,
     "translated": 0
   },
   "feedRuns": [
@@ -134,15 +134,26 @@
       "domain": "arxiv.org",
       "url": "https://export.arxiv.org/rss/cs.AI",
       "status": "ok",
-      "itemsFetched": 0,
-      "acceptedCandidates": 0,
+      "itemsFetched": 334,
+      "acceptedCandidates": 13,
       "added": 0,
-      "rejected": 0,
+      "rejected": 321,
       "duplicates": 0,
       "tooOld": 0,
       "shortDescriptions": 0,
-      "deferredByDiversityCap": 0,
-      "rejectionReasons": {},
+      "deferredByDiversityCap": 13,
+      "rejectionReasons": {
+        "недостатньо чіткий зв'язок із напрямом «Надійність ШІ»": 8,
+        "немає чіткого зв'язку зі штучним інтелектом для спеціалізованої AI-стрічки": 151,
+        "не виявлено достатньо чіткого напряму користі для людей": 146,
+        "недостатньо чіткий зв'язок із напрямом «Освіта»": 5,
+        "недостатньо чіткий зв'язок із напрямом «Медицина»": 4,
+        "недостатньо чіткий зв'язок із напрямом «Права людини»": 3,
+        "визначено напрям «Освіта», але немає достатніх ознак застосування, оцінювання або суспільної користі": 1,
+        "недостатньо чіткий зв'язок із напрямом «Екологія»": 1,
+        "неоднозначна тематика: Надійність ШІ / Освіта; потрібна редакційна перевірка": 1,
+        "неоднозначна тематика: Медицина / Надійність ШІ; потрібна редакційна перевірка": 1
+      },
       "error": ""
     },
     {
@@ -215,8 +226,8 @@
       "shortDescriptions": 0,
       "deferredByDiversityCap": 1,
       "rejectionReasons": {
-        "визначено напрям «Освіта», але немає достатніх ознак застосування, оцінювання або суспільної користі": 2,
-        "не виявлено достатньо чіткого напряму користі для людей": 7
+        "визначено напрям «Освіта», але немає достатніх ознак застосування, оцінювання або суспільної користі": 3,
+        "не виявлено достатньо чіткого напряму користі для людей": 6
       },
       "error": ""
     },
@@ -326,6 +337,29 @@
       "publisher": "United Nations News",
       "domain": "un.org",
       "url": "https://news.un.org/feed/subscribe/en/news/topic/culture-and-education/feed/rss.xml",
+      "status": "ok",
+      "itemsFetched": 30,
+      "acceptedCandidates": 0,
+      "added": 0,
+      "rejected": 8,
+      "duplicates": 0,
+      "tooOld": 22,
+      "shortDescriptions": 0,
+      "deferredByDiversityCap": 0,
+      "rejectionReasons": {
+        "не виявлено достатньо чіткого напряму користі для людей": 3,
+        "визначено напрям «Освіта», але немає достатніх ознак застосування, оцінювання або суспільної користі": 3,
+        "визначено напрям «Екологія», але немає достатніх ознак застосування, оцінювання або суспільної користі": 1,
+        "відсів: військове застосування або озброєння": 1
+      },
+      "error": ""
+    },
+    {
+      "id": "un-humanitarian",
+      "name": "UN News — Гуманітарна допомога",
+      "publisher": "United Nations News",
+      "domain": "un.org",
+      "url": "https://news.un.org/feed/subscribe/en/news/topic/humanitarian-aid/feed/rss.xml",
       "status": "error",
       "itemsFetched": 0,
       "acceptedCandidates": 0,
@@ -339,32 +373,6 @@
       "error": "not well-formed (invalid token): line 1, column 0"
     },
     {
-      "id": "un-humanitarian",
-      "name": "UN News — Гуманітарна допомога",
-      "publisher": "United Nations News",
-      "domain": "un.org",
-      "url": "https://news.un.org/feed/subscribe/en/news/topic/humanitarian-aid/feed/rss.xml",
-      "status": "ok",
-      "itemsFetched": 30,
-      "acceptedCandidates": 2,
-      "added": 0,
-      "rejected": 27,
-      "duplicates": 1,
-      "tooOld": 0,
-      "shortDescriptions": 0,
-      "deferredByDiversityCap": 2,
-      "rejectionReasons": {
-        "визначено напрям «Мир і безпека», але немає достатніх ознак застосування, оцінювання або суспільної користі": 6,
-        "не виявлено достатньо чіткого напряму користі для людей": 15,
-        "відсів: військове застосування або озброєння": 2,
-        "недостатньо чіткий зв'язок із напрямом «Мир і безпека»": 1,
-        "неоднозначна тематика: Медицина / Мир і безпека; потрібна редакційна перевірка": 1,
-        "визначено напрям «Медицина», але немає достатніх ознак застосування, оцінювання або суспільної користі": 1,
-        "визначено напрям «Права людини», але немає достатніх ознак застосування, оцінювання або суспільної користі": 1
-      },
-      "error": ""
-    },
-    {
       "id": "un-peace-security",
       "name": "UN News — Мир і безпека",
       "publisher": "United Nations News",
@@ -374,16 +382,17 @@
       "itemsFetched": 30,
       "acceptedCandidates": 0,
       "added": 0,
-      "rejected": 14,
-      "duplicates": 16,
+      "rejected": 28,
+      "duplicates": 2,
       "tooOld": 0,
       "shortDescriptions": 0,
       "deferredByDiversityCap": 0,
       "rejectionReasons": {
-        "не виявлено достатньо чіткого напряму користі для людей": 10,
-        "відсів: військове застосування або озброєння": 2,
-        "визначено напрям «Мир і безпека», але немає достатніх ознак застосування, оцінювання або суспільної користі": 1,
-        "визначено напрям «Економіка та добробут», але немає достатніх ознак застосування, оцінювання або суспільної користі": 1
+        "визначено напрям «Мир і безпека», але немає достатніх ознак застосування, оцінювання або суспільної користі": 6,
+        "не виявлено достатньо чіткого напряму користі для людей": 17,
+        "відсів: військове застосування або озброєння": 3,
+        "визначено напрям «Економіка та добробут», але немає достатніх ознак застосування, оцінювання або суспільної користі": 1,
+        "неоднозначна тематика: Медицина / Мир і безпека; потрібна редакційна перевірка": 1
       },
       "error": ""
     },
@@ -479,12 +488,12 @@
       "added": 0,
       "rejected": 43,
       "duplicates": 1,
-      "tooOld": 2,
-      "shortDescriptions": 4,
+      "tooOld": 3,
+      "shortDescriptions": 3,
       "deferredByDiversityCap": 0,
       "rejectionReasons": {
         "не виявлено достатньо чіткого напряму користі для людей": 43,
-        "короткий або відсутній опис": 4
+        "короткий або відсутній опис": 3
       },
       "error": ""
     },
